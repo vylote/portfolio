@@ -22,7 +22,8 @@
   -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script defer src="./portfolio.config.js"></script>
+  <script defer src="./assets/js/script.js"></script>
 </head>
 
 <body>
@@ -42,13 +43,13 @@
       <div class="sidebar-info">
 
         <figure class="avatar-box">
-          <img src="./assets/images/my-avatar.png" alt="Richard hanrick" width="80">
+          <img data-profile="avatar" alt="" width="80">
         </figure>
 
         <div class="info-content">
-          <h1 class="name" title="Richard hanrick">Richard hanrick</h1>
+          <h1 class="name" data-profile="name"></h1>
 
-          <p class="title">Web developer</p>
+          <p class="title" data-profile="role"></p>
         </div>
 
         <button class="info_more-btn" data-sidebar-btn>
@@ -68,13 +69,15 @@
           <li class="contact-item">
 
             <div class="icon-box">
-              <ion-icon name="mail-outline"></ion-icon>
+              <svg class="contact-icon" aria-hidden="true" focusable="false">
+                <use href="./assets/icons/contact.svg#mail"></use>
+              </svg>
             </div>
 
             <div class="contact-info">
               <p class="contact-title">Email</p>
 
-              <a href="mailto:richard@example.com" class="contact-link">richard@example.com</a>
+              <a class="contact-link" data-profile="email"></a>
             </div>
 
           </li>
@@ -82,13 +85,15 @@
           <li class="contact-item">
 
             <div class="icon-box">
-              <ion-icon name="phone-portrait-outline"></ion-icon>
+              <svg class="contact-icon" aria-hidden="true" focusable="false">
+                <use href="./assets/icons/contact.svg#phone"></use>
+              </svg>
             </div>
 
             <div class="contact-info">
               <p class="contact-title">Phone</p>
 
-              <a href="tel:+12133522795" class="contact-link">+1 (213) 352-2795</a>
+              <a class="contact-link" data-profile="phone"></a>
             </div>
 
           </li>
@@ -96,13 +101,15 @@
           <li class="contact-item">
 
             <div class="icon-box">
-              <ion-icon name="calendar-outline"></ion-icon>
+              <svg class="contact-icon" aria-hidden="true" focusable="false">
+                <use href="./assets/icons/contact.svg#birthday"></use>
+              </svg>
             </div>
 
             <div class="contact-info">
               <p class="contact-title">Birthday</p>
 
-              <time datetime="1982-06-23">June 23, 1982</time>
+              <time data-profile="birthday"></time>
             </div>
 
           </li>
@@ -110,13 +117,15 @@
           <li class="contact-item">
 
             <div class="icon-box">
-              <ion-icon name="location-outline"></ion-icon>
+              <svg class="contact-icon" aria-hidden="true" focusable="false">
+                <use href="./assets/icons/contact.svg#location"></use>
+              </svg>
             </div>
 
             <div class="contact-info">
               <p class="contact-title">Location</p>
 
-              <address>Sacramento, California, USA</address>
+              <address data-profile="location"></address>
             </div>
 
           </li>
@@ -125,27 +134,7 @@
 
         <div class="separator"></div>
 
-        <ul class="social-list">
-
-          <li class="social-item">
-            <a href="#" class="social-link">
-              <ion-icon name="logo-facebook"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="#" class="social-link">
-              <ion-icon name="logo-twitter"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="#" class="social-link">
-              <ion-icon name="logo-instagram"></ion-icon>
-            </a>
-          </li>
-
-        </ul>
+        <ul class="social-list" data-profile="socials"></ul>
 
       </div>
 
@@ -170,7 +159,7 @@
         <ul class="navbar-list">
 
           <li class="navbar-item">
-            <button class="navbar-link  active" data-nav-link>About</button>
+            <button class="navbar-link active" data-nav-link aria-current="page">About</button>
           </li>
 
           <li class="navbar-item">
@@ -516,24 +505,27 @@
 
         <header>
           <h2 class="h2 article-title">Resume</h2>
-          <a class="resume-link" href="./LeThanhVy-CV.pdf" download>Download CV (PDF)</a>
+          <a class="resume-link" data-profile="resume" download>Download previous CV (PDF)</a>
         </header>
 
         <section class="resume-summary">
-          <h3 class="h3">Summary</h3>
+          <div class="resume-section-heading">
+            <svg class="resume-section-icon" aria-hidden="true" focusable="false">
+              <use href="./assets/icons/resume.svg#summary"></use>
+            </svg>
+            <h3 class="h3">Summary</h3>
+          </div>
           <p class="timeline-text">
-            <strong>Backend developer</strong> with 7+ months of experience building REST APIs with
-            <strong>Java and Spring Boot</strong> for digital identity and timestamping. In a personal project,
-            I used SQL row locks to handle repeated payment callbacks and send one notification per paid order.
-            I want to design backend services that keep transaction data consistent.
+            Backend developer with about 8 months in a developer role and nearly 11 months including a Java internship, building Java and Spring Boot REST APIs for digital identity and timestamping.
+            Used SQL row locks to handle duplicate payment callbacks and implemented idempotent lesson submissions and a transactional outbox in personal projects.
           </p>
         </section>
 
         <section class="timeline">
           <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="briefcase-outline" aria-hidden="true"></ion-icon>
-            </div>
+            <svg class="resume-section-icon" aria-hidden="true" focusable="false">
+              <use href="./assets/icons/resume.svg#experience"></use>
+            </svg>
             <h3 class="h3">Experience</h3>
           </div>
 
@@ -547,15 +539,30 @@
               <span>May 2026 — Present</span>
               <h5 class="h5 resume-project-title">DVA — Data Validation Authority</h5>
               <p class="timeline-text">Java, Spring Boot, MariaDB, MongoDB, RabbitMQ, Angular</p>
+              <h6 class="resume-detail-heading">Evidence and Timestamping</h6>
               <ul class="timeline-text resume-details" role="list">
                 <li>Implemented evidence record renewal for RFC 4998 and RFC 6283, including SHA-512 hash tree upgrades.</li>
-                <li>Built the RetrieveTrace API for document audit trails and added partner-specific email templates.</li>
+                <li>Added JUnit tests for XML evidence record renewal.</li>
+                <li>Built the RetrieveTrace API for document audit trails.</li>
+                <li>Updated the submission evidence API to expose separate download metadata for signed XML and P7S files.</li>
+              </ul>
+              <h6 class="resume-detail-heading">Document Delivery</h6>
+              <ul class="timeline-text resume-details" role="list">
                 <li>Implemented four-corner document delivery from VNeID sender verification to recipient download.</li>
-                <li>Built Spring Boot APIs and Angular forms for partner-scoped customer search and service plan assignment.</li>
+                <li>Built partner-specific document email templates.</li>
+              </ul>
+              <h6 class="resume-detail-heading">Customer and Plans</h6>
+              <ul class="timeline-text resume-details" role="list">
+                <li>Updated customer creation and listing APIs, adding CCCD search and partner-scoped customer visibility.</li>
+                <li>Built the Angular service plan assignment screen and updated the Spring Boot API.</li>
+                <li>Fixed expiry calculations to include bonus days at activation and keep renewal history in sync.</li>
+              </ul>
+              <h6 class="resume-detail-heading">Debugging</h6>
+              <ul class="timeline-text resume-details" role="list">
                 <li>Correlated RabbitMQ deliveries with MongoDB logs and MariaDB records to isolate a template mismatch.</li>
-                <li>Translated API requirements into reusable Bruno tests for validation, access control, and error responses.</li>
               </ul>
               <h5 class="h5 resume-project-title">EasyTSA — Timestamp Issuance, Verification and Renewal</h5>
+              <p class="timeline-text">Java, Spring Boot, Bouncy Castle</p>
               <ul class="timeline-text resume-details" role="list">
                 <li>Checked signing certificates and hash algorithms against RFC 3161 service policies using Bouncy Castle.</li>
               </ul>
@@ -574,9 +581,9 @@
 
         <section class="timeline">
           <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="code-slash-outline" aria-hidden="true"></ion-icon>
-            </div>
+            <svg class="resume-section-icon" aria-hidden="true" focusable="false">
+              <use href="./assets/icons/resume.svg#projects"></use>
+            </svg>
             <h3 class="h3">Projects</h3>
           </div>
 
@@ -587,9 +594,9 @@
               <p class="timeline-text">Spring Boot, MySQL, Redis</p>
               <a class="resume-link" href="https://github.com/vylote/ecommerce_project">Ecommerce source code</a>
               <ul class="timeline-text resume-details" role="list">
-                <li>Used pessimistic locking to prevent duplicate notifications across 90 simulated ZaloPay sandbox callbacks.</li>
-                <li>Prevented overselling with atomic MySQL updates in 5 local tests (400 requests, up to 100 buyers at once).</li>
-                <li>Loaded reviews and authors in 2 queries with a JPQL fetch join (33 ms p95 over 50 local requests).</li>
+                <li>Used pessimistic locking to prevent duplicate notifications across <strong>90 simulated ZaloPay sandbox callbacks</strong>.</li>
+                <li>Prevented overselling with atomic MySQL updates in 5 local tests (<strong>400 requests</strong>, up to 100 buyers at once).</li>
+                <li>Loaded reviews and authors in 2 queries with a JPQL fetch join (<strong>33 ms p95</strong> over 50 local requests).</li>
                 <li>Checked session status in Redis to reject access tokens on the first request after session revocation.</li>
               </ul>
             </li>
@@ -601,7 +608,7 @@
               <a class="resume-link" href="https://github.com/vylote/Multi-platform-English-learning-system">Anhlingo source code</a>
               <ul class="timeline-text resume-details" role="list">
                 <li>Made Node.js lesson submissions idempotent with PostgreSQL row locks.</li>
-                <li>Used a transactional outbox and six Kafka consumers to process lesson events asynchronously.</li>
+                <li>Used a transactional outbox and <strong>six Kafka consumers</strong> to process lesson events asynchronously.</li>
                 <li>Wrote a Redis Lua script to deduplicate events and update scores atomically.</li>
                 <li>Added a PostgreSQL GIN index for accent-insensitive dictionary searches.</li>
               </ul>
@@ -609,32 +616,82 @@
           </ol>
         </section>
 
-        <section class="skill">
-          <h3 class="h3 skills-title">Skills</h3>
-          <dl class="skills-list content-card">
-            <div class="skills-item">
+        <section class="skill" aria-labelledby="resume-skills">
+          <div class="resume-section-heading">
+            <svg class="resume-section-icon" aria-hidden="true" focusable="false">
+              <use href="./assets/icons/resume.svg#skills"></use>
+            </svg>
+            <h3 class="h3" id="resume-skills">Skills</h3>
+          </div>
+          <dl class="skills-list">
+            <div class="skills-item skills-item-primary">
               <dt class="h5">Java Backend</dt>
-              <dd class="timeline-text">Java, Spring Boot, Spring Data JPA, Hibernate, Spring Security, REST APIs</dd>
+              <dd>
+                <ul class="skill-tags" role="list">
+                  <li>Java</li>
+                  <li>Spring Boot</li>
+                  <li>Spring Data JPA</li>
+                  <li>Hibernate</li>
+                  <li>Spring Security</li>
+                  <li>REST APIs</li>
+                </ul>
+              </dd>
             </div>
             <div class="skills-item">
               <dt class="h5">Databases</dt>
-              <dd class="timeline-text">SQL, PostgreSQL, MySQL, MariaDB, Redis, MongoDB (basic)</dd>
+              <dd>
+                <ul class="skill-tags" role="list">
+                  <li>SQL</li>
+                  <li>PostgreSQL</li>
+                  <li>MySQL</li>
+                  <li>MariaDB</li>
+                  <li>Redis</li>
+                  <li>MongoDB (basic)</li>
+                </ul>
+              </dd>
             </div>
             <div class="skills-item">
               <dt class="h5">Messaging</dt>
-              <dd class="timeline-text">Kafka, RabbitMQ, transactional outbox, event deduplication</dd>
+              <dd>
+                <ul class="skill-tags" role="list">
+                  <li>Kafka</li>
+                  <li>RabbitMQ</li>
+                  <li>transactional outbox</li>
+                  <li>event deduplication</li>
+                </ul>
+              </dd>
             </div>
             <div class="skills-item">
               <dt class="h5">Core &amp; Testing</dt>
-              <dd class="timeline-text">OOP, data structures and algorithms, SOLID, JUnit, Postman, Bruno</dd>
+              <dd>
+                <ul class="skill-tags" role="list">
+                  <li>OOP</li>
+                  <li>data structures and algorithms</li>
+                  <li>SOLID</li>
+                  <li>JUnit</li>
+                  <li>Postman</li>
+                  <li>Bruno</li>
+                </ul>
+              </dd>
             </div>
             <div class="skills-item">
               <dt class="h5">Tools</dt>
-              <dd class="timeline-text">Git, Maven, Docker, Linux, GitHub Actions</dd>
+              <dd>
+                <ul class="skill-tags" role="list">
+                  <li>Git</li>
+                  <li>Maven</li>
+                  <li>Docker</li>
+                </ul>
+              </dd>
             </div>
             <div class="skills-item">
               <dt class="h5">Frontend</dt>
-              <dd class="timeline-text">Angular, TypeScript, React</dd>
+              <dd>
+                <ul class="skill-tags" role="list">
+                  <li>Angular</li>
+                  <li>TypeScript</li>
+                </ul>
+              </dd>
             </div>
             <div class="skills-item">
               <dt class="h5">English</dt>
@@ -645,9 +702,9 @@
 
         <section class="timeline resume-education">
           <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline" aria-hidden="true"></ion-icon>
-            </div>
+            <svg class="resume-section-icon" aria-hidden="true" focusable="false">
+              <use href="./assets/icons/resume.svg#education"></use>
+            </svg>
             <h3 class="h3">Education</h3>
           </div>
 
@@ -657,8 +714,25 @@
               <span>Sep 2023 — Expected Jun 2027</span>
               <p class="timeline-text">B.S. Information Technology · GPA: 3.2/4.0 · Hanoi, Vietnam</p>
               <ul class="timeline-text resume-details" role="list">
-                <li>Accepted into AI Thuc Chien, a hands-on AI training program (Cohort 4, 2026).</li>
+                <li>Selected for AI Thuc Chien Cohort IV, a 12-week full-time applied AI program by Vingroup and VinUni (Sep — Dec 2026).</li>
               </ul>
+            </li>
+          </ol>
+        </section>
+
+        <section class="timeline resume-certifications">
+          <div class="title-wrapper">
+            <svg class="resume-section-icon" aria-hidden="true" focusable="false">
+              <use href="./assets/icons/resume.svg#certifications"></use>
+            </svg>
+            <h3 class="h3">Certifications</h3>
+          </div>
+
+          <ol class="timeline-list">
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Google Network Security Specialization (Coursera)</h4>
+              <span>Nov 2026</span>
+              <a class="resume-link" href="https://www.coursera.org/account/accomplishments/specialization/SWD1BAYOHDSA">Verify certificate</a>
             </li>
           </ol>
         </section>
@@ -679,229 +753,100 @@
           <h2 class="h2 article-title">Portfolio</h2>
         </header>
 
-        <section class="projects">
-
-          <ul class="filter-list">
-
-            <li class="filter-item">
-              <button class="active" data-filter-btn>All</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Web design</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Applications</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Web development</button>
-            </li>
-
-          </ul>
-
-          <div class="filter-select-box">
-
-            <button class="filter-select" data-select>
-
-              <div class="select-value" data-selecct-value>Select category</div>
-
-              <div class="select-icon">
-                <ion-icon name="chevron-down"></ion-icon>
-              </div>
-
-            </button>
-
-            <ul class="select-list">
-
-              <li class="select-item">
-                <button data-select-item>All</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Web design</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Applications</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Web development</button>
-              </li>
-
+        <ul class="project-list" role="list">
+          <li class="project-item">
+            <div class="project-header">
+              <h3 class="h3">Ecommerce</h3>
+              <p class="project-period">Jun 2026 — Jul 2026</p>
+            </div>
+            <ul class="skill-tags" aria-label="Ecommerce technologies">
+              <li>Spring Boot</li>
+              <li>MySQL</li>
+              <li>Redis</li>
             </ul>
+            <p class="project-description">
+              Ecommerce backend focused on payment callback deduplication, stock consistency, and session revocation.
+            </p>
+            <ul class="project-highlights" role="list">
+              <li>Used pessimistic locking to prevent duplicate notifications across <strong>90 simulated ZaloPay sandbox callbacks</strong>.</li>
+              <li>Prevented overselling with atomic MySQL updates in 5 local tests (<strong>400 requests</strong>, up to 100 buyers at once).</li>
+              <li>Loaded reviews and authors in 2 queries with a JPQL fetch join (<strong>33 ms p95</strong> over 50 local requests).</li>
+            </ul>
+            <a class="project-source" href="https://github.com/vylote/ecommerce_project">Ecommerce source code <span aria-hidden="true">↗</span></a>
+          </li>
 
-          </div>
+          <li class="project-item">
+            <div class="project-header">
+              <h3 class="h3">Anhlingo</h3>
+              <p class="project-period">Aug 2026 — Dec 2026</p>
+            </div>
+            <ul class="skill-tags" aria-label="Anhlingo technologies">
+              <li>Node.js</li>
+              <li>PostgreSQL</li>
+              <li>Kafka</li>
+              <li>Redis</li>
+            </ul>
+            <p class="project-description">
+              Backend for an English-learning app with idempotent lesson submissions and asynchronous scoring.
+            </p>
+            <ul class="project-highlights" role="list">
+              <li>Used PostgreSQL row locks to make lesson submissions idempotent.</li>
+              <li>Processed lesson events asynchronously with a transactional outbox and <strong>six Kafka consumers</strong>.</li>
+              <li>Used Redis Lua to deduplicate events and update scores atomically, and PostgreSQL GIN indexing for accent-insensitive dictionary searches.</li>
+            </ul>
+            <a class="project-source" href="https://github.com/vylote/Multi-platform-English-learning-system">Anhlingo source code <span aria-hidden="true">↗</span></a>
+          </li>
 
-          <ul class="project-list">
+          <li class="project-item">
+            <div class="project-header">
+              <h3 class="h3">Traffic Incident Management System</h3>
+            </div>
+            <ul class="skill-tags" aria-label="Traffic Incident Management System technologies">
+              <li>React</li>
+              <li>Node.js</li>
+              <li>Express</li>
+              <li>MongoDB</li>
+              <li>Redis</li>
+              <li>Socket.IO</li>
+            </ul>
+            <p class="project-description">
+              A web app for reporting traffic incidents, coordinating emergency response, and tracking activity on a live map.
+            </p>
+            <ul class="project-highlights" role="list">
+              <li>Queues automatic dispatch and retries failed jobs with Bull and Redis.</li>
+              <li>Tracks response vehicles and updates the dashboard in real time with Socket.IO.</li>
+              <li>Uses MongoDB geospatial queries for location data and supports Excel report export.</li>
+            </ul>
+            <div class="project-links">
+              <a class="project-source" href="https://github.com/vylote/agile-scrum_traffic">TIMS source code <span aria-hidden="true">↗</span></a>
+              <a class="project-source" href="https://agile-scrum-traffic.vercel.app/">TIMS demo <span aria-hidden="true">↗</span></a>
+            </div>
+          </li>
 
-            <li class="project-item  active" data-filter-item data-category="web development">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-1.jpg" alt="finance" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Finance</h3>
-
-                <p class="project-category">Web development</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="web development">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-2.png" alt="orizon" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Orizon</h3>
-
-                <p class="project-category">Web development</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="web design">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-3.jpg" alt="fundo" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Fundo</h3>
-
-                <p class="project-category">Web design</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="applications">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-4.png" alt="brawlhalla" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Brawlhalla</h3>
-
-                <p class="project-category">Applications</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="web design">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-5.png" alt="dsm." loading="lazy">
-                </figure>
-
-                <h3 class="project-title">DSM.</h3>
-
-                <p class="project-category">Web design</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="web design">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-6.png" alt="metaspark" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">MetaSpark</h3>
-
-                <p class="project-category">Web design</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="web development">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-7.png" alt="summary" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Summary</h3>
-
-                <p class="project-category">Web development</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="applications">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-8.jpg" alt="task manager" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Task Manager</h3>
-
-                <p class="project-category">Applications</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="web development">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-9.png" alt="arrival" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Arrival</h3>
-
-                <p class="project-category">Web development</p>
-
-              </a>
-            </li>
-
-          </ul>
-
-        </section>
+          <li class="project-item">
+            <div class="project-header">
+              <h3 class="h3">Public Transit Journey Planner</h3>
+              <p class="project-period">Personal graduation project</p>
+            </div>
+            <ul class="skill-tags" aria-label="Planned technologies">
+              <li>Java</li>
+              <li>Spring Boot</li>
+              <li>Python</li>
+              <li>PostgreSQL / PostGIS</li>
+              <li>Angular</li>
+              <li>Leaflet</li>
+            </ul>
+            <p class="project-description">
+              A journey planner for Hanoi buses that lets riders compare earlier arrivals with routes that require fewer transfers.
+            </p>
+            <ul class="project-highlights" role="list">
+              <li>Build a GTFS Schedule feed from OpenStreetMap routes and stops and published service information, with estimated times clearly marked.</li>
+              <li>Benchmark time-dependent Dijkstra, the Connection Scan Algorithm (CSA), and RAPTOR on query latency, preprocessing time, and memory use.</li>
+              <li>Use RAPTOR to show alternative journeys with walking directions and bus transfers.</li>
+            </ul>
+            <p class="project-status">Private · In development</p>
+          </li>
+        </ul>
 
       </article>
 
@@ -1114,7 +1059,7 @@
         <section class="mapbox" data-mapbox>
           <figure>
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d199666.5651251294!2d-121.58334177520186!3d38.56165006739519!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x809ac672b28397f9%3A0x921f6aaa74197fdb!2sSacramento%2C%20CA%2C%20USA!5e0!3m2!1sen!2sbd!4v1647608789441!5m2!1sen!2sbd"
+              data-profile="map" title="Location map"
               width="400" height="300" loading="lazy"></iframe>
           </figure>
         </section>
@@ -1156,7 +1101,6 @@
   <!--
     - custom js link
   -->
-  <script src="./assets/js/script.js"></script>
 
   <!--
     - ionicon link

@@ -35,6 +35,22 @@ Windows:
 git clone https://github.com/codewithsadee/vcard-personal-portfolio.git
 ```
 
+## Customize this portfolio
+
+Edit `portfolio.config.js` and reload the local site.
+
+- `profile` controls the sidebar, Contact map, and Resume PDF link. Use
+  `YYYY-MM-DD` for birthdays and an international number for the phone.
+- `theme.fontFamily` controls the site's font. Set `theme.googleFont` to the
+  Google Fonts family and weights, or leave it empty for a system font.
+- `theme.cssVariables` controls colors, gradients, and panel rounding using
+  the CSS variables in `assets/css/style.css`. Edit the stylesheet for layout
+  and responsive rules.
+- Edit the Resume text in `index.html` when `resume.tex` changes.
+
+Run `python3 -m http.server 8000 --bind 127.0.0.1` from the project directory
+and open `http://127.0.0.1:8000/`.
+
 ## Contact
 
 If you want to contact me you can reach me at [Twitter](https://www.x.com/codewithsadee_).

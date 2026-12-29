@@ -1,5 +1,5 @@
 \documentclass[11pt, letterpaper]{article}
-\usepackage[letterpaper, margin=0.5in]{geometry}
+\usepackage[letterpaper, margin=0.75in]{geometry}
 \usepackage[utf8]{inputenc}
 \usepackage{mdwlist}
 \usepackage[default]{lato}
@@ -16,7 +16,6 @@
 \DeclareRobustCommand\FAone{\fontencoding{U}\fontfamily{fontawesomeOne}\selectfont}
 \usepackage[hidelinks]{hyperref} % load last
 \pagestyle{empty}
-\linespread{0.96}
 \setlength{\tabcolsep}{0em}
 
 % format two pieces of text, one left aligned and one right aligned
@@ -24,26 +23,22 @@
 	#1 & #2 \\
 \end{tabular*}}
 
+\newcommand{\cvsection}[1]{%
+  \subsection*{\Large #1}\vspace{-5pt}\hrule\vspace{6pt}
+}
 \begin{document}
 	\begin{center}
 		{\LARGE \textbf{Lê Thanh Vy}}\\ Hanoi, Vietnam \quad $|$ \quad 28 Feb 2005 \quad $|$ \quad Male
 		\vspace{0.05cm}
-		\\ \raisebox{-0.2\height}{\Large \faPhoneSquare} \ \ (+84) 343-238-074
-		\hfill \raisebox{-0.2\height}{\Large \faEnvelopeSquare} \ \ \href{mailto:antran064969@gmail.com}{antran064969@gmail.com}
-		\hfill \raisebox{-0.2\height}{\Large \faGithubSquare} \ \ \href{https://github.com/vylote}{github.com/vylote}
-		\hfill \raisebox{-0.2\height}{\Large \faLinkedin} \ \ \href{https://www.linkedin.com/in/thanh-vy-55b5a5375/}{LinkedIn}
+		\\ \raisebox{-0.2\height}{\Large \faPhoneSquare} \ \ +84 343 238 074
+		\quad \raisebox{-0.2\height}{\Large \faEnvelopeSquare} \ \ \href{mailto:antran064969@gmail.com}{antran064969@gmail.com}
+		\quad \raisebox{-0.2\height}{\Large \faGithubSquare} \ \ \href{https://github.com/vylote}{github.com/vylote}
+		\quad \raisebox{-0.2\height}{\Large \faLinkedin} \ \ \href{https://www.linkedin.com/in/thanh-vy-55b5a5375/}{LinkedIn}
 	\end{center}
 
-	\hrule
-	\vspace{-1em}
-	\subsection*{\Large Summary}
-	\textbf{Backend developer} with 7+ months of experience building REST APIs with \textbf{Java and Spring Boot} for digital identity and timestamping.
-	In a personal project, I used SQL row locks to handle repeated payment callbacks and send one notification per paid order.
-	I want to design backend services that keep transaction data consistent.
-	\vspace{0.4em}
-	\hrule
-	\vspace{-1em}
-	\subsection*{\Large Experience}
+	\cvsection{Summary}
+	Backend developer with about 8 months in a developer role and nearly 11 months including a Java internship, building Java and Spring Boot REST APIs for digital identity and timestamping. Used SQL row locks to handle duplicate payment callbacks and implemented idempotent lesson submissions and a transactional outbox in personal projects.
+	\cvsection{Experience}
 
 	\renewcommand{\labelitemi}{}
 	\renewcommand{\labelitemii}{$\bullet$}
@@ -56,16 +51,30 @@
 			\vspace{0.2em}
 			\headerrow {\emph{Backend Java Developer}} {\emph{May 2026 -- Present}}
 			\par\noindent\textbf{DVA -- Data Validation Authority}\quad \emph{Java, Spring Boot, MariaDB, MongoDB, RabbitMQ, Angular}\par\nopagebreak
-			\begin{itemize}[nosep,topsep=1pt]
-				\item Implemented \textbf{evidence record renewal} for RFC 4998 and RFC 6283, including SHA-512 hash tree upgrades.
-				\item Built the RetrieveTrace API for document audit trails and added partner-specific email templates.
-				\item Implemented \textbf{four-corner document delivery} from VNeID sender verification to recipient download.
-				\item Built Spring Boot APIs and Angular forms for partner-scoped customer search and service plan assignment.
+			\par\noindent\emph{Evidence and Timestamping}\par\nopagebreak
+			\begin{itemize}[topsep=2pt,itemsep=1pt,parsep=0pt]
+				\item Implemented evidence record renewal for RFC 4998 and RFC 6283, including SHA-512 hash tree upgrades.
+				\item Added JUnit tests for XML evidence record renewal.
+				\item Built the RetrieveTrace API for document audit trails.
+				\item Updated the submission evidence API to expose separate download metadata for signed XML and P7S files.
+			\end{itemize}
+			\par\noindent\emph{Document Delivery}\par\nopagebreak
+			\begin{itemize}[topsep=2pt,itemsep=1pt,parsep=0pt]
+				\item Implemented four-corner document delivery from VNeID sender verification to recipient download.
+				\item Built partner-specific document email templates.
+			\end{itemize}
+			\par\noindent\emph{Customer and Plans}\par\nopagebreak
+			\begin{itemize}[topsep=2pt,itemsep=1pt,parsep=0pt]
+				\item Updated customer creation and listing APIs, adding CCCD search and partner-scoped customer visibility.
+				\item Built the Angular service plan assignment screen and updated the Spring Boot API.
+				\item Fixed expiry calculations to include bonus days at activation and keep renewal history in sync.
+			\end{itemize}
+			\par\noindent\emph{Debugging}\par\nopagebreak
+			\begin{itemize}[topsep=2pt,itemsep=1pt,parsep=0pt]
 				\item Correlated RabbitMQ deliveries with MongoDB logs and MariaDB records to isolate a template mismatch.
-				\item Translated API requirements into reusable Bruno tests for validation, access control, and error responses.
 			\end{itemize}
 
-			\par\noindent\textbf{EasyTSA -- Timestamp Issuance, Verification and Renewal}\par\nopagebreak
+			\par\noindent\textbf{EasyTSA -- Timestamp Issuance, Verification and Renewal}\quad \emph{Java, Spring Boot, Bouncy Castle}\par\nopagebreak
 			\begin{itemize}[nosep,topsep=1pt]
 				\item Checked signing certificates and hash algorithms against RFC 3161 service policies using Bouncy Castle.
 			\end{itemize}
@@ -78,15 +87,15 @@
 			\end{itemize}
 	\end{itemize}
 
-	\hrule
-	\vspace{-1em}
-	\subsection*{\Large Projects}
+	\newpage
+	\cvsection{Projects}
 
 	\begin{itemize}[leftmargin=1em,topsep=2pt,itemsep=2pt,parsep=1pt]
 		\parskip=0.1em
 
-		\item \headerrow {\textbf{Ecommerce}\quad \emph{Spring Boot, MySQL, Redis}\quad \href{https://github.com/vylote/ecommerce_project}{\textcolor{codeLink}{\faGithub\ \underline{Code}}}}
+		\item \headerrow {\textbf{Ecommerce}\quad \emph{Spring Boot, MySQL, Redis}}
 			{\emph{Jun 2026 -- Jul 2026}}
+			\par\noindent\href{https://github.com/vylote/ecommerce_project}{\textcolor{codeLink}{\faGithub\ \underline{github.com/vylote/ecommerce\_project}}}\par\nopagebreak
 			\begin{itemize}[nosep,topsep=1pt]
 				\item Used pessimistic locking to prevent duplicate notifications across 90 simulated ZaloPay sandbox callbacks.
 				\item Prevented overselling with atomic MySQL updates in 5 local tests (400 requests, up to 100 buyers at once).
@@ -94,19 +103,18 @@
 				\item Checked session status in Redis to reject access tokens on the first request after session revocation.
 			\end{itemize}
 
-		\item \headerrow {\textbf{Anhlingo}\quad \emph{Node.js, PostgreSQL, Kafka}\quad \href{https://github.com/vylote/Multi-platform-English-learning-system}{\textcolor{codeLink}{\faGithub\ \underline{Code}}}}
+		\item \headerrow {\textbf{Anhlingo}\quad \emph{Node.js, PostgreSQL, Kafka}}
 			{\emph{Aug 2026 -- Dec 2026}}
+			\par\noindent\href{https://github.com/vylote/Multi-platform-English-learning-system}{\textcolor{codeLink}{\faGithub\ \underline{github.com/vylote/Multi-platform-English-learning-system}}}\par\nopagebreak
 			\begin{itemize}[nosep,topsep=1pt]
-				\item Made Node.js lesson submissions \textbf{idempotent} with PostgreSQL row locks.
-				\item Used a \textbf{transactional outbox} and six Kafka consumers to process lesson events asynchronously.
+				\item Made Node.js lesson submissions idempotent with PostgreSQL row locks.
+				\item Used a transactional outbox and six Kafka consumers to process lesson events asynchronously.
 				\item Wrote a Redis Lua script to deduplicate events and update scores atomically.
 				\item Added a PostgreSQL GIN index for accent-insensitive dictionary searches.
 			\end{itemize}
 	\end{itemize}
 
-	\hrule
-	\vspace{-1em}
-	\subsection*{\Large Skills}
+	\cvsection{Skills}
 
 	{\renewcommand{\arraystretch}{1.06}\emergencystretch=2em \noindent\hspace*{1em}%
 	\begin{tabularx}{\dimexpr\linewidth-1em\relax}{p{3.1cm}@{\hspace{0.6em}}X}
@@ -114,14 +122,12 @@
 		\textbf{Databases} & SQL, PostgreSQL, MySQL, MariaDB, Redis, MongoDB (basic) \\
 		\textbf{Messaging} & Kafka, RabbitMQ, transactional outbox, event deduplication \\
 		\textbf{Core \& Testing} & OOP, data structures and algorithms, SOLID, JUnit, Postman, Bruno \\
-		\textbf{Tools} & Git, Maven, Docker, Linux, GitHub Actions \\
-		\textbf{Frontend} & Angular, TypeScript, React \\
+		\textbf{Tools} & Git, Maven, Docker \\
+		\textbf{Frontend} & Angular, TypeScript \\
 		\textbf{English} & Technical reading proficiency, basic listening and speaking \\
 	\end{tabularx}}
 
-	\hrule
-	\vspace{-1em}
-	\subsection*{\Large Education}
+	\cvsection{Education}
 
 	\begin{itemize}[leftmargin=1em,topsep=2pt,itemsep=2pt,parsep=1pt]
 		\parskip=0.1em
@@ -129,7 +135,12 @@
 		\item \headerrow {\textbf{University of Transport and Communications}} {\textbf{Hanoi, Vietnam}}
 			\headerrow {\emph{B.S. Information Technology} (\textbf{GPA: 3.2/4.0})} {\emph{Sep 2023 -- Expected Jun 2027}}
 			\begin{itemize}[nosep,topsep=1pt]
-				\item Accepted into AI Thuc Chien, a hands-on AI training program (Cohort 4, 2026).
+				\item Selected for AI Thuc Chien Cohort IV, a 12-week full-time applied AI program by Vingroup and VinUni (Sep -- Dec 2026).
 			\end{itemize}
+	\end{itemize}
+	\cvsection{Certifications}
+	\begin{itemize}[leftmargin=1em,topsep=2pt,itemsep=2pt,parsep=1pt]
+		\item \headerrow{\textbf{Google Network Security Specialization} \textnormal{(Coursera)} \quad
+		\href{https://www.coursera.org/account/accomplishments/specialization/SWD1BAYOHDSA}{\textcolor{codeLink}{\underline{Verify certificate}}}}{\emph{Nov 2026}}
 	\end{itemize}
 \end{document}
