@@ -39,17 +39,27 @@ git clone https://github.com/codewithsadee/vcard-personal-portfolio.git
 
 Edit `portfolio.config.js` and reload the local site.
 
-- `profile` controls the sidebar, Contact banner, and Resume PDF link. Use
+- `profile` controls the sidebar, Profile banner, and Resume PDF link. Use
   `YYYY-MM-DD` for birthdays and an international number for the phone.
 - `theme.fontFamily` controls the site's font. Set `theme.googleFont` to the
   Google Fonts family and weights, or leave it empty for a system font.
 - `theme.cssVariables` controls colors, gradients, and panel rounding using
   the CSS variables in `assets/css/style.css`. Edit the stylesheet for layout
   and responsive rules.
-- Edit the Resume text in `index.html` when `resume.tex` changes.
+- `site.sections` controls the tab labels and order. Each section ID maps to
+  `partials/<id>.html` and must match the root element's `data-page` value.
+- `site.defaultLanguage` selects English (`en`) or Vietnamese (`vi`) for
+  first-time visits. The language switch remembers each visitor's choice.
+- Vietnamese translations live in `assets/i18n/vi.js`. When updating text in
+  a partial, update its matching English source and Vietnamese translation
+  in that catalog. English is the fallback for a missing translation.
+- Edit a tab in its own file under `partials/`. For Resume, use
+  `partials/resume.html` when `resume.tex` changes.
+- `index.html` holds the shared page shell. `assets/js/main.js` loads the
+  fragments and initializes the feature modules.
 
 Run `python3 -m http.server 8000 --bind 127.0.0.1` from the project directory
-and open `http://127.0.0.1:8000/`.
+and open `http://127.0.0.1:8000/`. The fragments load over HTTP.
 
 ## Contact
 

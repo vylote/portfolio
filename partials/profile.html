@@ -1,0 +1,92 @@
+<article class="contact" data-page="profile">
+
+  <header>
+    <h2 class="h2 article-title">Profile</h2>
+  </header>
+
+  <div class="contact-banner">
+    <img data-profile="contact-banner" alt="" hidden decoding="async">
+    <div class="record-player" data-record-player hidden>
+      <button class="record-disc" type="button" data-record-toggle
+        aria-label="Open record player" aria-expanded="false" aria-controls="profile-record-panel">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="./assets/icons/player.svg#disc-3"></use></svg>
+      </button>
+      <div class="record-panel" id="profile-record-panel" data-record-panel inert>
+        <p class="record-title" data-record-title></p>
+        <input class="record-progress" type="range" min="0" max="0" value="0" step="0.1"
+          aria-label="Playback position" data-record-progress disabled>
+        <div class="record-toolbar">
+          <p class="record-time" data-record-time>0:00 / 0:00</p>
+          <div class="record-actions">
+            <button type="button" aria-label="Previous track" data-record-prev disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="./assets/icons/player.svg#skip-back"></use></svg></button>
+            <button type="button" aria-label="Play" data-record-play><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="./assets/icons/player.svg#play"></use></svg></button>
+            <button type="button" aria-label="Next track" data-record-next disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="./assets/icons/player.svg#skip-forward"></use></svg></button>
+            <button type="button" aria-label="Stop" data-record-stop><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="./assets/icons/player.svg#square"></use></svg></button>
+          </div>
+        </div>
+        <output class="record-status" data-record-status></output>
+      </div>
+      <audio data-record-audio preload="none"></audio>
+    </div>
+  </div>
+
+  <div class="contact-personal">
+    <section class="contact-personal-card contact-personal-profile" aria-labelledby="contact-profile">
+      <h3 class="h3" id="contact-profile">Personal Details</h3>
+      <div class="contact-fact-groups">
+        <div>
+          <h4 class="h4">Education &amp; Career</h4>
+          <dl class="contact-facts">
+            <div><dt>University</dt><dd>Fourth-year student at UTC, Cohort 64</dd></div>
+            <div><dt>High school</dt><dd>Soc Son High School</dd></div>
+            <div><dt>Current work</dt><dd>Backend Developer (Collaborator) at Softdreams</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h4 class="h4">Personal &amp; Activities</h4>
+          <dl class="contact-facts">
+            <div><dt>Based in</dt><dd data-profile="location"></dd></div>
+            <div>
+              <dt>Zodiac sign</dt>
+              <dd class="contact-zodiac">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <use href="./assets/icons/profile-details.svg#pisces"></use>
+                </svg>
+                Pisces
+              </dd>
+            </div>
+            <div><dt>Relationship status</dt><dd>Single</dd></div>
+            <div>
+              <dt>Competitions &amp; programs</dt>
+              <dd>
+                <ul>
+                  <li>UTC Informatics Olympiad</li>
+                  <li>Vingroup Applied AI Training Program, Cohort IV</li>
+                </ul>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-personal-card" aria-labelledby="contact-experience">
+      <h3 class="h3" id="contact-experience">Life &amp; Work</h3>
+      <ul class="contact-personal-list">
+        <li>Worked part-time at local eateries, pubs, and fast-food outlets.</li>
+        <li>Delivered orders for ShopeeFood.</li>
+        <li>Currently working as a backend developer.</li>
+      </ul>
+    </section>
+
+    <section class="contact-personal-card" aria-labelledby="contact-hobbies">
+      <h3 class="h3" id="contact-hobbies">Hobbies</h3>
+      <ul class="contact-personal-list">
+        <li>Listening to music and playing football.</li>
+        <li>Vibe coding and building apps to solve everyday problems.</li>
+        <li>Watching films and anime.</li>
+      </ul>
+    </section>
+  </div>
+
+</article>

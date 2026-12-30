@@ -1,16 +1,39 @@
-'use strict';
+export const portfolioConfig = {
+  site: {
+    initialPage: 'about',
+    defaultLanguage: 'en',
+    sections: [
+      { id: 'about', label: 'About' },
+      { id: 'resume', label: 'Resume' },
+      { id: 'projects', label: 'Projects' },
+      { id: 'blog', label: 'Blog' },
+      { id: 'profile', label: 'Profile' },
+    ],
+  },
 
-const portfolioConfig = {
   profile: {
     name: 'Lê Thanh Vy',
     role: 'Backend Developer (Collaborator)',
-    avatar: './assets/icons/profile.svg',
+    avatar: './assets/images/jack.webp',
     email: 'antran064969@gmail.com',
     phone: '+84 343 238 074',
     birthday: '2005-02-28',
     location: 'Hanoi, Vietnam',
     // Use a local image/GIF path or an HTTPS URL. Leave src empty for the default banner.
-    contactBanner: { src: '', alt: '' },
+    contactBanner: {
+      src: './assets/images/natsuki-subaru-smile.gif',
+      alt: 'Natsuki Subaru smiling',
+      // Horizontal and vertical crop position.
+      position: '50% 35%',
+    },
+    recordPlayer: {
+      tracks: [
+        {
+          src: './assets/audio/ngu-ngoan-nhe-vo-tuong-lai-remix.mp3',
+          title: 'Ngủ Ngoan Nhé Vợ Tương Lai · Nightcore Remix',
+        },
+      ],
+    },
     resume: './LeThanhVy-CV.pdf',
     socials: [
       { label: 'GitHub', icon: 'logo-github', url: 'https://github.com/vylote' },
