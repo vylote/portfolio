@@ -39,7 +39,7 @@ git clone https://github.com/codewithsadee/vcard-personal-portfolio.git
 
 Edit `portfolio.config.js` and reload the local site.
 
-- `profile` controls the sidebar, Contact map, and Resume PDF link. Use
+- `profile` controls the sidebar, Contact banner, and Resume PDF link. Use
   `YYYY-MM-DD` for birthdays and an international number for the phone.
 - `theme.fontFamily` controls the site's font. Set `theme.googleFont` to the
   Google Fonts family and weights, or leave it empty for a system font.

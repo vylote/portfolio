@@ -68,6 +68,7 @@
 				\item Updated customer creation and listing APIs, adding CCCD search and partner-scoped customer visibility.
 				\item Built the Angular service plan assignment screen and updated the Spring Boot API.
 				\item Fixed expiry calculations to include bonus days at activation and keep renewal history in sync.
+				\item Fixed a race condition by delaying plan activation until submission succeeded, keeping the last credit available after a failed submission.
 			\end{itemize}
 			\par\noindent\emph{Debugging}\par\nopagebreak
 			\begin{itemize}[topsep=2pt,itemsep=1pt,parsep=0pt]

@@ -40,10 +40,15 @@ function applyPortfolioConfig({ profile, theme }) {
   }).format(new Date(profile.birthday));
 
   field('location').textContent = profile.location;
-  field('map').src = 'https://www.google.com/maps?' + new URLSearchParams({
-    q: profile.location,
-    output: 'embed',
-  });
+
+  const banner = field('contact-banner');
+  if (profile.contactBanner?.src) {
+    banner.alt = profile.contactBanner.alt ?? '';
+    banner.addEventListener('error', () => { banner.hidden = true; }, { once: true });
+    banner.src = profile.contactBanner.src;
+    banner.hidden = false;
+  }
+
   field('resume').href = profile.resume;
 
   const socials = field('socials');
@@ -122,27 +127,6 @@ overlay.addEventListener("click", testimonialsModalFunc);
 
 
 
-// contact form variables
-const form = document.querySelector("[data-form]");
-const formInputs = document.querySelectorAll("[data-form-input]");
-const formBtn = document.querySelector("[data-form-btn]");
-
-// add event to all form input field
-for (let i = 0; i < formInputs.length; i++) {
-  formInputs[i].addEventListener("input", function () {
-
-    // check form validation
-    if (form.checkValidity()) {
-      formBtn.removeAttribute("disabled");
-    } else {
-      formBtn.setAttribute("disabled", "");
-    }
-
-  });
-}
-
-
-
 // page navigation variables
 const navigationLinks = document.querySelectorAll("[data-nav-link]");
 const pages = document.querySelectorAll("[data-page]");
@@ -166,3 +150,55 @@ for (let i = 0; i < navigationLinks.length; i++) {
 
   });
 }
+
+// Portfolio project details and screenshot navigation
+const projectDialog = document.querySelector("[data-project-dialog]");
+const projectTitle = projectDialog.querySelector("#project-dialog-title");
+const projectMedia = projectDialog.querySelector("[data-project-media]");
+const projectContent = projectDialog.querySelector("[data-project-content]");
+const projectControls = projectDialog.querySelector("[data-project-controls]");
+const projectCount = projectDialog.querySelector("[data-project-count]");
+
+let projectSlides = [];
+let projectSlideIndex = 0;
+
+function moveProjectSlide(direction) {
+  if (projectSlides.length < 2) return;
+  projectSlides[projectSlideIndex].hidden = true;
+  projectSlideIndex = (projectSlideIndex + direction + projectSlides.length) % projectSlides.length;
+  projectSlides[projectSlideIndex].hidden = false;
+  projectCount.textContent = `${projectSlideIndex + 1} / ${projectSlides.length}`;
+}
+
+for (const button of document.querySelectorAll("[data-project-open]")) {
+  button.addEventListener("click", () => {
+    const details = button.nextElementSibling.content.cloneNode(true);
+    const gallery = details.querySelector(".project-slides");
+
+    projectMedia.replaceChildren();
+    if (gallery) projectMedia.append(gallery);
+    projectContent.replaceChildren(details);
+    projectTitle.textContent = button.querySelector(".project-name").textContent;
+
+    projectSlides = projectMedia.querySelectorAll("img");
+    projectSlideIndex = 0;
+    projectControls.hidden = projectSlides.length < 2;
+    projectCount.textContent = projectSlides.length ? `1 / ${projectSlides.length}` : "";
+
+    projectDialog.showModal();
+    projectDialog.scrollTop = 0;
+  });
+}
+
+projectDialog.querySelector("[data-project-prev]").addEventListener("click", () => moveProjectSlide(-1));
+projectDialog.querySelector("[data-project-next]").addEventListener("click", () => moveProjectSlide(1));
+
+projectDialog.addEventListener("keydown", (event) => {
+  if (projectSlides.length < 2 || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+  event.preventDefault();
+  moveProjectSlide(event.key === "ArrowLeft" ? -1 : 1);
+});
+
+projectDialog.addEventListener("click", (event) => {
+  if (event.target === projectDialog) projectDialog.close();
+});

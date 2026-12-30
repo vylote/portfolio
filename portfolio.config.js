@@ -3,12 +3,14 @@
 const portfolioConfig = {
   profile: {
     name: 'Lê Thanh Vy',
-    role: 'Backend Java Developer',
+    role: 'Backend Developer (Collaborator)',
     avatar: './assets/icons/profile.svg',
     email: 'antran064969@gmail.com',
     phone: '+84 343 238 074',
     birthday: '2005-02-28',
     location: 'Hanoi, Vietnam',
+    // Use a local image/GIF path or an HTTPS URL. Leave src empty for the default banner.
+    contactBanner: { src: '', alt: '' },
     resume: './LeThanhVy-CV.pdf',
     socials: [
       { label: 'GitHub', icon: 'logo-github', url: 'https://github.com/vylote' },
@@ -35,7 +37,13 @@ const portfolioConfig = {
       '--orange-yellow-crayola': '#4d5900', // Accent text on white
       '--vegas-gold': '#364000', // Resume links and dates
       '--lime-highlight': '#c4d322', // Decorative accent
-      '--bittersweet-shimmer': '#a13c32',
+      '--skill-java-border': '#9cae19',
+      '--skill-databases-border': '#5281a5',
+      '--skill-messaging-border': '#bc703f',
+      '--skill-testing-border': '#9168a5',
+      '--skill-tools-border': '#687983',
+      '--skill-frontend-border': '#b65f72',
+      '--skill-english-border': '#528571',
       '--bg-gradient-onyx': '#e9e7e2',
       '--bg-gradient-jet': '#f6f5f2',
       '--bg-gradient-yellow-1': 'var(--lime-highlight)',
@@ -43,7 +51,6 @@ const portfolioConfig = {
       '--border-gradient-onyx': '#d6d4cf',
       '--text-gradient-yellow': 'var(--lime-highlight)',
       '--navbar-background': '#f7f6f3',
-      '--map-filter': 'grayscale(1)',
       '--sidebar-background': '#303030',
       '--sidebar-surface': '#3c3b39',
       '--sidebar-border': '#595752',
