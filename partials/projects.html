@@ -19,19 +19,30 @@
           <img hidden src="./assets/images/portfolio/ecommerce-demo-product-variant.gif" alt="Ecommerce demo of selecting a product variant and changing its quantity" width="1060" height="578" decoding="async">
         </div>
         <p class="project-period">Jun 2026 — Jul 2026</p>
-        <ul class="skill-tags" aria-label="Ecommerce technologies">
-          <li>Spring Boot</li>
-          <li>MySQL</li>
-          <li>Redis</li>
-        </ul>
-        <p class="project-description">
-          Ecommerce backend focused on payment callback deduplication, stock consistency, and session revocation.
-        </p>
-        <ul class="project-highlights">
-          <li>Used pessimistic locking to prevent duplicate notifications across <strong>90 simulated ZaloPay sandbox callbacks</strong>.</li>
-          <li>Prevented overselling with atomic MySQL updates in 5 local tests (<strong>400 requests</strong>, up to 100 buyers at once).</li>
-          <li>Loaded reviews and authors in 2 queries with a JPQL fetch join (<strong>33 ms p95</strong> over 50 local requests).</li>
-        </ul>
+        <p class="project-description">An online marketplace for buyers, sellers, and administrators.</p>
+        <section class="project-info">
+          <h4 class="h4">Features</h4>
+          <ul class="project-highlights">
+            <li>Search and filter products, choose variants, and manage shopping carts and delivery addresses.</li>
+            <li>Place orders by shop, pay by cash on delivery or bank transfer, track orders, and review purchases.</li>
+            <li>Manage product listings, inventory, orders, and sales from the seller dashboard.</li>
+            <li>Manage accounts, roles, shops, and product categories from the admin area.</li>
+            <li>Receive live order updates and try ZaloPay payments in the sandbox.</li>
+          </ul>
+        </section>
+        <section class="project-info">
+          <h4 class="h4">Technologies</h4>
+          <ul class="skill-tags">
+            <li>Java 21</li>
+            <li>Spring Boot</li>
+            <li>React</li>
+            <li>MySQL</li>
+            <li>Redis</li>
+            <li>RabbitMQ</li>
+            <li>Socket.IO</li>
+            <li>Cloudinary</li>
+          </ul>
+        </section>
         <a class="project-source" href="https://github.com/vylote/ecommerce_project">Source code <span aria-hidden="true">↗</span></a>
       </template>
     </li>
@@ -50,20 +61,24 @@
           <img hidden src="./assets/images/portfolio/anhlingo-practice-quiz.png" alt="Anhlingo timed practice quiz" width="586" height="260" decoding="async">
         </div>
         <p class="project-period">Aug 2026 — Dec 2026</p>
-        <ul class="skill-tags" aria-label="Anhlingo technologies">
-          <li>Node.js</li>
-          <li>PostgreSQL</li>
-          <li>Kafka</li>
-          <li>Redis</li>
-        </ul>
-        <p class="project-description">
-          Backend for an English-learning app with idempotent lesson submissions and asynchronous scoring.
-        </p>
-        <ul class="project-highlights">
-          <li>Used PostgreSQL row locks to make lesson submissions idempotent.</li>
-          <li>Processed lesson events asynchronously with a transactional outbox and <strong>six Kafka consumers</strong>.</li>
-          <li>Used Redis Lua to deduplicate events and update scores atomically, and PostgreSQL GIN indexing for accent-insensitive dictionary searches.</li>
-        </ul>
+        <p class="project-description">An English-learning platform for web and Android with a shared backend.</p>
+        <section class="project-info">
+          <h4 class="h4">Features</h4>
+          <ul class="project-highlights">
+            <li>Follow a topic-based learning path with lessons, vocabulary review, and progress tracking.</li>
+            <li>Practice by topic and level, take timed quizzes, and get scores.</li>
+            <li>Look up vocabulary with accent-insensitive search.</li>
+          </ul>
+        </section>
+        <section class="project-info">
+          <h4 class="h4">Technologies</h4>
+          <ul class="skill-tags">
+            <li>Node.js</li>
+            <li>PostgreSQL</li>
+            <li>Kafka</li>
+            <li>Redis</li>
+          </ul>
+        </section>
         <a class="project-source" href="https://github.com/vylote/Multi-platform-English-learning-system">Source code <span aria-hidden="true">↗</span></a>
       </template>
     </li>
@@ -79,22 +94,29 @@
         <div class="project-slides" aria-label="Project screenshots">
           <img src="./assets/images/portfolio/tims-login.png" alt="TIMS public sign-in screen" width="800" height="600" decoding="async">
         </div>
-        <ul class="skill-tags" aria-label="Traffic Incident Management System technologies">
-          <li>React</li>
-          <li>Node.js</li>
-          <li>Express</li>
-          <li>MongoDB</li>
-          <li>Redis</li>
-          <li>Socket.IO</li>
-        </ul>
-        <p class="project-description">
-          A web app for reporting traffic incidents, coordinating emergency response, and tracking activity on a live map.
-        </p>
-        <ul class="project-highlights">
-          <li>Queues automatic dispatch and retries failed jobs with Bull and Redis.</li>
-          <li>Tracks response vehicles and updates the dashboard in real time with Socket.IO.</li>
-          <li>Uses MongoDB geospatial queries for location data and supports Excel report export.</li>
-        </ul>
+        <p class="project-description">A web app for reporting traffic incidents and coordinating rescue teams.</p>
+        <section class="project-info">
+          <h4 class="h4">Features</h4>
+          <ul class="project-highlights">
+            <li>Report traffic incidents and automatically dispatch rescue teams.</li>
+            <li>Track rescue vehicles and incident activity on a live map with a heatmap view.</li>
+            <li>Monitor incidents on a dashboard and export reports to Excel.</li>
+          </ul>
+        </section>
+        <section class="project-info">
+          <h4 class="h4">Technologies</h4>
+          <ul class="skill-tags">
+            <li>React</li>
+            <li>Tailwind CSS</li>
+            <li>Leaflet</li>
+            <li>Node.js</li>
+            <li>Express</li>
+            <li>MongoDB</li>
+            <li>Redis</li>
+            <li>Bull</li>
+            <li>Socket.IO</li>
+          </ul>
+        </section>
         <div class="project-links">
           <a class="project-source" href="https://github.com/vylote/agile-scrum_traffic">Source code <span aria-hidden="true">↗</span></a>
           <a class="project-source" href="https://agile-scrum-traffic.vercel.app/">Live demo <span aria-hidden="true">↗</span></a>
@@ -115,22 +137,26 @@
           <figcaption>Concept illustration · In development</figcaption>
         </figure>
         <p class="project-period">Personal graduation project</p>
-        <ul class="skill-tags" aria-label="Planned technologies">
-          <li>Java</li>
-          <li>Spring Boot</li>
-          <li>Python</li>
-          <li>PostgreSQL / PostGIS</li>
-          <li>Angular</li>
-          <li>Leaflet</li>
-        </ul>
-        <p class="project-description">
-          A journey planner for Hanoi buses that lets riders compare earlier arrivals with routes that require fewer transfers.
-        </p>
-        <ul class="project-highlights">
-          <li>Build a GTFS Schedule feed from OpenStreetMap routes and stops and published service information, with estimated times clearly marked.</li>
-          <li>Benchmark time-dependent Dijkstra, the Connection Scan Algorithm (CSA), and RAPTOR on query latency, preprocessing time, and memory use.</li>
-          <li>Use RAPTOR to show alternative journeys with walking directions and bus transfers.</li>
-        </ul>
+        <p class="project-description">A graduation project for planning bus journeys in Hanoi.</p>
+        <section class="project-info">
+          <h4 class="h4">Planned features</h4>
+          <ul class="project-highlights">
+            <li>Compare routes by arrival time and number of transfers.</li>
+            <li>Show walking directions, bus stops, and transfer points.</li>
+            <li>Build a GTFS schedule from public route and service data, with estimated times clearly marked.</li>
+          </ul>
+        </section>
+        <section class="project-info">
+          <h4 class="h4">Planned technologies</h4>
+          <ul class="skill-tags">
+            <li>Java</li>
+            <li>Spring Boot</li>
+            <li>Python</li>
+            <li>PostgreSQL / PostGIS</li>
+            <li>Angular</li>
+            <li>Leaflet</li>
+          </ul>
+        </section>
         <p class="project-status">Private · In development</p>
       </template>
     </li>

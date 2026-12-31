@@ -18,10 +18,17 @@
         <div class="record-toolbar">
           <p class="record-time" data-record-time>0:00 / 0:00</p>
           <div class="record-actions">
+            <div class="record-volume">
+              <button type="button" aria-label="Mute" data-record-mute>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="./assets/icons/player.svg#volume"></use></svg>
+              </button>
+              <div class="record-volume-slider">
+                <input type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume" data-record-volume>
+              </div>
+            </div>
             <button type="button" aria-label="Previous track" data-record-prev disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="./assets/icons/player.svg#skip-back"></use></svg></button>
             <button type="button" aria-label="Play" data-record-play><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="./assets/icons/player.svg#play"></use></svg></button>
             <button type="button" aria-label="Next track" data-record-next disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="./assets/icons/player.svg#skip-forward"></use></svg></button>
-            <button type="button" aria-label="Stop" data-record-stop><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="./assets/icons/player.svg#square"></use></svg></button>
           </div>
         </div>
         <output class="record-status" data-record-status></output>

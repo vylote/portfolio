@@ -1,8 +1,5 @@
 export function applyPortfolioConfig({ profile, theme }) {
   const rootStyle = document.documentElement.style;
-  for (const [property, value] of Object.entries(theme.cssVariables)) {
-    rootStyle.setProperty(property, value);
-  }
   rootStyle.setProperty('--font-family', theme.fontFamily);
 
   if (theme.googleFont) {

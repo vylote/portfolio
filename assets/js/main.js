@@ -1,3 +1,4 @@
+import { setupTheme } from './theme.js';
 import { portfolioConfig } from '../../portfolio.config.js';
 import { setupSidebar, setupTestimonials } from './script.js';
 import { applyPortfolioConfig } from './profile.js';
@@ -48,6 +49,7 @@ function mountPages(pages, sections, initialPage) {
 }
 
 async function main() {
+  setupTheme(portfolioConfig.theme);
   const { sections, initialPage } = portfolioConfig.site;
   if (!sections.some(({ id }) => id === initialPage)) {
     throw new Error(`Unknown initial page: ${initialPage}`);

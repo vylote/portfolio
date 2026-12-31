@@ -50,13 +50,15 @@
         </ul>
         <h6 class="resume-detail-heading">Customer and Plans</h6>
         <ul class="timeline-text resume-details">
-          <li>Updated customer creation and listing APIs, adding CCCD search and partner-scoped customer visibility.</li>
+          <li>Updated customer creation and listing APIs with partner-scoped search and national ID (CCCD) validation.</li>
           <li>Built the Angular service plan assignment screen and updated the Spring Boot API.</li>
           <li>Fixed expiry calculations to include bonus days at activation and keep renewal history in sync.</li>
-          <li>Fixed a race condition by delaying plan activation until submission succeeded, keeping the last credit available after a failed submission.</li>
+          <li>Fixed a race condition that left refunded credits on inactive plans after failed submissions.</li>
+          <li>Used quota logs and row locks to retry failed plan activation on the next request after a successful submission.</li>
         </ul>
-        <h6 class="resume-detail-heading">Debugging</h6>
+        <h6 class="resume-detail-heading">Testing and Debugging</h6>
         <ul class="timeline-text resume-details">
+          <li>Used Mockito to simulate database failures and rejected async tasks, exposing a gap in quota recovery.</li>
           <li>Correlated RabbitMQ deliveries with MongoDB logs and MariaDB records to isolate a template mismatch.</li>
         </ul>
         <h5 class="h5 resume-project-title">EasyTSA — Timestamp Issuance, Verification and Renewal</h5>

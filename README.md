@@ -41,6 +41,10 @@ Edit `portfolio.config.js` and reload the local site.
 
 - `profile` controls the sidebar, Profile banner, and Resume PDF link. Use
   `YYYY-MM-DD` for birthdays and an international number for the phone.
+- `theme.defaultMode` sets the initial appearance (`system`, `light`, or
+  `dark`). `theme.cssVariables` defines the base palette and
+  `theme.darkOverrides` defines the dark palette. The switch remembers
+  the visitor's choice.
 - `theme.fontFamily` controls the site's font. Set `theme.googleFont` to the
   Google Fonts family and weights, or leave it empty for a system font.
 - `theme.cssVariables` controls colors, gradients, and panel rounding using
@@ -58,8 +62,8 @@ Edit `portfolio.config.js` and reload the local site.
 - `index.html` holds the shared page shell. `assets/js/main.js` loads the
   fragments and initializes the feature modules.
 
-Run `python3 -m http.server 8000 --bind 127.0.0.1` from the project directory
-and open `http://127.0.0.1:8000/`. The fragments load over HTTP.
+Run `./run` from the project directory and open `http://127.0.0.1:8000/`.
+Press Ctrl+C to stop. To use another port, run `./run 8080`.
 
 ## Contact
 

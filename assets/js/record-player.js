@@ -7,7 +7,6 @@ export function setupRecordPlayer(player, tracks = []) {
   const toggle = player.querySelector("[data-record-toggle]");
   const panel = player.querySelector("[data-record-panel]");
   const play = player.querySelector("[data-record-play]");
-  const stop = player.querySelector("[data-record-stop]");
   const status = player.querySelector("[data-record-status]");
   const title = player.querySelector("[data-record-title]");
   const progress = player.querySelector("[data-record-progress]");
@@ -15,6 +14,34 @@ export function setupRecordPlayer(player, tracks = []) {
   const previous = player.querySelector("[data-record-prev]");
   const next = player.querySelector("[data-record-next]");
   const playbackIcon = play.querySelector("use");
+  const volume = player.querySelector("[data-record-volume]");
+  const mute = player.querySelector("[data-record-mute]");
+  const volumeIcon = mute.querySelector("use");
+
+  function updateVolume() {
+    const silent = audio.muted || audio.volume === 0;
+    volume.value = silent ? 0 : audio.volume;
+    mute.setAttribute("aria-label", translate(silent ? "Unmute" : "Mute"));
+    volumeIcon.setAttribute("href", `./assets/icons/player.svg#${silent ? "volume-muted" : "volume"}`);
+  }
+
+  mute.addEventListener("click", () => {
+    if (audio.volume === 0) {
+      audio.volume = 0.5;
+      audio.muted = false;
+    }
+    else audio.muted = !audio.muted;
+  });
+
+  volume.addEventListener("input", () => {
+    audio.volume = Number(volume.value);
+    audio.muted = false;
+  });
+
+  audio.addEventListener("volumechange", updateVolume);
+  document.addEventListener("portfolio-language-change", updateVolume);
+  updateVolume();
+
   let trackIndex = 0;
   let localAudioUrl;
   let seekVersion = 0;
@@ -99,7 +126,6 @@ export function setupRecordPlayer(player, tracks = []) {
     if (audio.paused) startPlayback();
     else audio.pause();
   });
-  stop.addEventListener("click", closePlayer);
   for (const [button, offset] of [[previous, -1], [next, 1]]) {
     button.addEventListener("click", () => {
       selectTrack(trackIndex + offset);

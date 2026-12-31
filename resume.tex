@@ -65,13 +65,15 @@
 			\end{itemize}
 			\par\noindent\emph{Customer and Plans}\par\nopagebreak
 			\begin{itemize}[topsep=2pt,itemsep=1pt,parsep=0pt]
-				\item Updated customer creation and listing APIs, adding CCCD search and partner-scoped customer visibility.
+				\item Updated customer creation and listing APIs with partner-scoped search and national ID (CCCD) validation.
 				\item Built the Angular service plan assignment screen and updated the Spring Boot API.
 				\item Fixed expiry calculations to include bonus days at activation and keep renewal history in sync.
-				\item Fixed a race condition by delaying plan activation until submission succeeded, keeping the last credit available after a failed submission.
+				\item Fixed a race condition that left refunded credits on inactive plans after failed submissions.
+				\item Used quota logs and row locks to retry failed plan activation on the next request after a successful submission.
 			\end{itemize}
-			\par\noindent\emph{Debugging}\par\nopagebreak
+			\par\noindent\emph{Testing and Debugging}\par\nopagebreak
 			\begin{itemize}[topsep=2pt,itemsep=1pt,parsep=0pt]
+				\item Used Mockito to simulate database failures and rejected async tasks, exposing a gap in quota recovery.
 				\item Correlated RabbitMQ deliveries with MongoDB logs and MariaDB records to isolate a template mismatch.
 			\end{itemize}
 

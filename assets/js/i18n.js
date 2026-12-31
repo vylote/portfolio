@@ -21,7 +21,7 @@ function collectBindings(root, bindings) {
 
     if (node.nodeType !== Node.ELEMENT_NODE || node.hasAttribute('data-language')) continue;
     for (const attribute of ['aria-label', 'alt', 'title']) {
-      if (attribute === 'aria-label' && node.matches('[data-record-toggle], [data-record-play]')) continue;
+      if (attribute === 'aria-label' && node.matches('[data-record-toggle], [data-record-play], [data-record-mute]')) continue;
       const original = node.getAttribute(attribute);
       if (vietnamese.has(original)) {
         bindings.push(language => node.setAttribute(attribute, translate(original, language)));
