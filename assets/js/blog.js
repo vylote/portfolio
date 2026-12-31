@@ -27,13 +27,10 @@ export function setupBlogReader() {
         content.removeAttribute('lang');
       }
 
-      const image = card.querySelector('img')?.cloneNode();
-      image?.removeAttribute('loading');
       const metadata = card.querySelector('.blog-meta').cloneNode(true);
       const article = card.closest('.blog-post-item').querySelector('template[data-blog-article]');
 
       content.replaceChildren();
-      if (image) content.append(image);
       content.append(metadata);
       if (article) {
         content.append(article.content.cloneNode(true));
