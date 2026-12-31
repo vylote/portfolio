@@ -14,10 +14,21 @@ export function applyPortfolioConfig({ profile, theme }) {
 
   const field = (key) => document.querySelector(`[data-profile="${key}"]`);
 
-  field('avatar').src = profile.avatar;
-  field('avatar').alt = profile.name;
-  field('name').textContent = profile.name;
-  field('name').title = profile.name;
+  const avatar = field('avatar');
+  const name = field('name');
+  const slogan = field('slogan');
+  avatar.src = profile.avatar;
+
+  function updateProfileLanguage() {
+    const language = document.documentElement.lang;
+    const displayName = profile.name[language] ?? profile.name.en;
+    avatar.alt = displayName;
+    name.textContent = displayName;
+    name.title = displayName;
+    slogan.textContent = profile.slogan[language] ?? profile.slogan.en;
+  }
+  updateProfileLanguage();
+  document.addEventListener('portfolio-language-change', updateProfileLanguage);
   field('role').textContent = profile.role;
   field('email').textContent = profile.email;
   field('email').href = `mailto:${profile.email}`;
@@ -58,6 +69,8 @@ export function applyPortfolioConfig({ profile, theme }) {
     const link = document.createElement('a');
     link.className = 'social-link';
     link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener';
     link.setAttribute('aria-label', label);
 
     const graphic = document.createElement('ion-icon');

@@ -1,3 +1,6 @@
+import { setupSeasonalBackground } from './seasonal-background.js';
+import { setupFallingParticles } from './falling-particles.js';
+import { setupHorizontalPass } from './horizontal-pass.js';
 import { setupBlogReader } from './blog.js';
 import { setupTheme } from './theme.js';
 import { portfolioConfig } from '../../portfolio.config.js';
@@ -71,11 +74,16 @@ async function main() {
   setupBackToTop();
   const stopRecord = setupRecordPlayer(
     document.querySelector('[data-record-player]'),
-    portfolioConfig.profile.recordPlayer?.tracks,
+    portfolioConfig.profile.recordPlayer,
   );
 
   setupLanguage(portfolioConfig.site.defaultLanguage);
   document.querySelector('[data-site]').hidden = false;
+  const { activePreset, presets } = portfolioConfig.seasonal;
+  const effects = activePreset ? presets[activePreset] : undefined;
+  setupSeasonalBackground(effects?.background);
+  setupFallingParticles(effects?.falling);
+  setupHorizontalPass(effects?.horizontal);
   setupNavigation(stopRecord);
 }
 

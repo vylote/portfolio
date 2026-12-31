@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 120">
+  <defs>
+    <g id="lantern">
+      <path d="M0 0v14m0 57v17m-5 2 5-9 5 9" fill="none" stroke="#ffcc69" stroke-width="3"/>
+      <ellipse cy="42" rx="30" ry="29" fill="#c72b42" stroke="#ffd682" stroke-width="2"/>
+      <ellipse cy="42" rx="15" ry="28" fill="none" stroke="#ff9c70" stroke-width="2"/>
+      <path d="M-13 15h26m-26 54h26" stroke="#ffd682" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <path d="M18 12q146 54 354-2" fill="none" stroke="#e1a84e" stroke-width="3"/>
+  <use href="#lantern" x="78" y="28"/>
+  <use href="#lantern" x="188" y="38" transform="translate(-9 -6) scale(1.05)"/>
+  <use href="#lantern" x="295" y="27"/>
+  <path d="M32 68v18m-9-9h18m299-28v16m-8-8h16" stroke="#ffd682" stroke-width="2" stroke-linecap="round"/>
+</svg>

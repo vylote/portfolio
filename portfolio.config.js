@@ -11,9 +11,66 @@ export const portfolioConfig = {
     ],
   },
 
+  seasonal: {
+    activePreset: 'christmas', // 'christmas', 'tet', or null
+    presets: {
+      christmas: {
+        background: {
+          sky: {
+            light: 'linear-gradient(165deg, #bed5e6, #e5edf3 72%)',
+            dark: 'linear-gradient(165deg, #111c2c, #243b52 77%)',
+          },
+          ground: './assets/images/seasonal/snowdrifts.svg',
+          ornament: './assets/images/seasonal/snowman.svg',
+        },
+        falling: {
+          enabled: true,
+          spawnDelayMs: [0, 6500],
+          // Each duration is the time to fall from the top to the bottom.
+          particles: [
+            { glyph: '❄', count: 6, sizePx: 11, durationMs: 19000, opacity: [0.30, 0.60], driftPx: [-45, 45] },
+            { glyph: '❄', count: 6, sizePx: 16, durationMs: 22000, opacity: [0.30, 0.65], driftPx: [-45, 45] },
+            { glyph: '❄', count: 4, sizePx: 22, durationMs: 25000, opacity: [0.30, 0.65], driftPx: [-45, 45] },
+            { count: 10, sizePx: 2, durationMs: 16000, opacity: [0.25, 0.55], driftPx: [-26, 26] },
+            { count: 10, sizePx: 3.5, durationMs: 14000, opacity: [0.25, 0.55], driftPx: [-26, 26] },
+            { count: 10, sizePx: 5, durationMs: 12000, opacity: [0.25, 0.55], driftPx: [-26, 26] },
+          ],
+        },
+
+        horizontal: {
+          enabled: true,
+          image: './assets/images/seasonal/santa-flight.svg',
+          initialDelayMs: 0, // After the site is ready
+          pauseMs: 20000, // Between crossings
+          durationMs: 20000, // One crossing
+        },
+      },
+      tet: {
+        falling: {
+          enabled: true,
+          spawnDelayMs: [0, 6500],
+          particles: [
+            { glyph: '🌸', count: 14, sizePx: 16, durationMs: 22000, opacity: [0.35, 0.65], driftPx: [-60, 60] },
+          ],
+        },
+        horizontal: {
+          enabled: true,
+          image: './assets/images/seasonal/tet-lanterns.svg',
+          initialDelayMs: 0,
+          pauseMs: 20000,
+          durationMs: 20000,
+        },
+      },
+    },
+  },
+
   profile: {
-    name: 'Lê Thanh Vy',
-    role: 'Backend Developer (Collaborator)',
+    name: { en: 'Le Thanh Vy', vi: 'Lê Thanh Vy' },
+    slogan: {
+      en: 'Dream in your sleep, live the dream awake',
+      vi: 'Hãy mơ về những giấc mơ khi bạn đang ngủ, nhưng phải sống trong giấc mơ khi bạn đã thức dậy',
+    },
+    role: 'Java Backend Developer',
     avatar: './assets/images/jack.webp',
     email: 'antran064969@gmail.com',
     phone: '+84 343 238 074',
@@ -27,6 +84,7 @@ export const portfolioConfig = {
       position: '50% 35%',
     },
     recordPlayer: {
+      defaultVolume: 0.2, // 0 = silent, 1 = maximum
       tracks: [
         {
           src: './assets/audio/ngu-ngoan-nhe-vo-tuong-lai-remix.mp3',
@@ -34,7 +92,7 @@ export const portfolioConfig = {
         },
       ],
     },
-    resume: './LeThanhVy-CV.pdf',
+    resume: './fresher_java_real_ex.pdf',
     socials: [
       { label: 'GitHub', icon: 'logo-github', url: 'https://github.com/vylote' },
       { label: 'Facebook', icon: 'logo-facebook', url: 'https://www.facebook.com/thanhvy280205' },
@@ -84,10 +142,11 @@ export const portfolioConfig = {
       '--profile-panel-background': 'var(--lime-highlight)',
       '--profile-panel-surface': '#b7c51f',
       '--profile-panel-border': '#84900e',
-      '--profile-panel-text': '#23251b',
+      '--profile-panel-text': '#242711',
+      '--profile-panel-divider': '#555c19',
+      '--profile-panel-accent': '#392654',
+      '--profile-panel-accent-hover': '#27143e',
       '--profile-panel-muted': '#383d16',
-      '--contact-icon-background': '#303030',
-      '--contact-icon-color': '#f5f8ce',
       '--sidebar-avatar-background': 'var(--lime-highlight)',
       '--avatar-radius': '50%',
       '--panel-radius': '4px',
@@ -119,7 +178,6 @@ export const portfolioConfig = {
       '--profile-panel-background': '#a4b02f',
       '--profile-panel-surface': '#959f29',
       '--profile-panel-border': '#747d21',
-      '--contact-icon-background': '#212321',
       '--shadow-5': '0 8px 24px rgb(0 0 0 / 30%)',
     },
   },

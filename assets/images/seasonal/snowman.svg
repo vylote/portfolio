@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="248" viewBox="0 0 200 248">
+  <defs>
+    <linearGradient id="ice" x1="0" y1="0" x2=".85" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#c8e4ef"/>
+    </linearGradient>
+    <linearGradient id="wool">
+      <stop stop-color="#f25160"/>
+      <stop offset="1" stop-color="#bc284b"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="102" cy="231" rx="73" ry="9" fill="#527c9d" opacity=".25"/>
+  <g fill="none" stroke="#704536" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m59 161-29-19-13-3m17 6-2-12m111 28 28-23 14-3m-17 6 3-12"/>
+  </g>
+  <path d="M154 176c0 32-22 53-53 53s-54-21-54-53 24-52 54-52 53 20 53 52Z" fill="url(#ice)" stroke="#6a98b2" stroke-width="2.3"/>
+  <path d="M67 178q-4-22 14-35" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+  <circle cx="99" cy="98" r="40" fill="url(#ice)" stroke="#6a98b2" stroke-width="2.3"/>
+  <g fill="#23394e">
+    <circle cx="85" cy="94" r="4.5"/>
+    <circle cx="111" cy="94" r="4.5"/>
+    <circle cx="107" cy="166" r="4.5"/>
+    <circle cx="106" cy="187" r="4.5"/>
+    <circle cx="102" cy="207" r="4.5"/>
+  </g>
+  <g fill="#ef8892" opacity=".65">
+    <ellipse cx="76" cy="108" rx="7" ry="4"/>
+    <ellipse cx="122" cy="109" rx="7" ry="4"/>
+  </g>
+  <path d="M100 100c-7-2-10 10-3 12l26-4c3-.4 3-4 0-5Z" fill="#ffad4c" stroke="#b96727" stroke-width="1.4"/>
+  <path d="M89 115q9 11 19 2" fill="none" stroke="#395266" stroke-width="2" stroke-linecap="round"/>
+  <g transform="rotate(9 103 59)" stroke="#172b43" stroke-width="2.4" stroke-linejoin="round">
+    <path d="m76 64-5-37q-1-6 5-6h51q6 0 5 6l-4 37Z" fill="#273e59"/>
+    <path d="m74 48 56 1-2 14-52-1Z" fill="#d43c55"/>
+    <path d="M61 62q42 4 81 0c13-1 14 11 1 13q-41 5-82-1c-12-2-10-13 0-12Z" fill="#192d46"/>
+    <path d="m79 27 35 1" stroke="#55718b" stroke-linecap="round"/>
+  </g>
+  <path d="M94 134q-13 17-22 49l-19-6q11-32 23-46Z" fill="url(#wool)" stroke="#a52747" stroke-width="2"/>
+  <path d="m56 175-3 8m9-6-3 8m9-7-3 9" stroke="#a52747" stroke-width="2" stroke-linecap="round"/>
+  <path d="M67 124q34 10 65 1c14-3 19 12 8 17q-37 12-78-1c-10-4-7-20 5-17Z" fill="url(#wool)" stroke="#a52747" stroke-width="2"/>
+  <path d="M67 129q33 10 67 1" fill="none" stroke="#ff9a9d" stroke-width="2" stroke-linecap="round"/>
+</svg>

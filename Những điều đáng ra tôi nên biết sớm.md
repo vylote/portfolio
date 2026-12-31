@@ -1,6 +1,6 @@
-# Những điều đáng ra tôi nên biết sớm
+# Nếu biết sớm những điều này, tôi đã không mất hai năm đầu đại học
 
-*Hành trình của một sinh viên IT đi từ chỗ không có lộ trình đến lúc tìm được hướng đi cho mình.*
+*Hành trình của một sinh viên IT bắt đầu từ con số 0 cho tới khi xác định được hướng đi của mình.*
 
 Tôi viết bài này để nhìn lại những năm đại học của mình, và cũng để gửi đến những bạn đang đứng ở vị trí tôi từng đứng: chưa biết bắt đầu từ đâu.
 
@@ -8,13 +8,13 @@ Tôi viết bài này để nhìn lại những năm đại học của mình, v
 
 Tôi vốn không được định hướng học IT từ đầu, nhưng tôi thật sự thích mày mò công nghệ. Thời đó, tôi thậm chí không có nổi một chiếc máy tính hay laptop, nên lượng kiến thức tôi tiếp cận được rất ít.
 
-Đến lớp 11, tôi mới được học ngôn ngữ lập trình đầu tiên là Python. Lúc ấy tôi còn phải tải IDE trên điện thoại để chạy những bài cơ bản như if else, print, nhập xuất. Chưa phải điều gì cao siêu, nhưng chính khi đó tôi mới nhận ra tin học thú vị đến mức nào. Nếu quay lại được, tôi sẽ không ngần ngại ra tiệm net để học lập trình, và thi thử vài cuộc thi để lấy giải.
+Đến lớp 11, tôi mới được học ngôn ngữ lập trình đầu tiên là Python. Lúc ấy tôi còn phải tải IDE trên điện thoại để chạy những bài cơ bản như if else, print, nhập xuất. Chưa phải điều gì cao siêu, nhưng chính khi đó tôi mới nhận ra tin học thú vị đến mức nào. Nếu quay lại được, tôi sẽ không ngần ngại ra tiệm net để học lập trình, và thi thử vài cuộc thi tin học trẻ để lấy giải.
 
-**Bài học:** thiếu thiết bị không có nghĩa là hết đường. Nếu thật sự muốn học, hãy tìm bằng được một chỗ để thực hành.
+**Bài học:** Thiết bị để học tập là điều quan trọng, nhưng không phải tất cả, quan trọng vẫn là tư duy logic. Nếu thật sự muốn học, hãy tìm bằng được một chỗ để thực hành.
 
 ## Năm nhất và năm hai: Hai năm trôi đi vì không có hướng
 
-Lên đại học, tôi không có lộ trình, không có người đi trước chỉ bảo, và cũng chưa biết mình sẽ theo mảng nào: web, app, AI hay mạng. Tôi chỉ biết làm quen với C++. Thêm vào đó, tiếng Anh của tôi khi ấy còn yếu và AI năm 2023 chưa phổ biến như bây giờ, nên việc tự học và đọc tài liệu tiếng Anh rất khó khăn.
+Lên đại học, tôi không có một lộ trình đàng hoàng, không có người đi trước chỉ bảo, và cũng chưa biết mình sẽ theo mảng nào: web, app, AI hay mạng. Tôi chỉ biết làm quen với C++. Thêm vào đó, tiếng Anh của tôi khi ấy còn yếu và AI năm 2023 chưa phổ biến như bây giờ, nên việc tự học và đọc tài liệu tiếng Anh rất khó khăn.
 
 Năm nhất là quãng thời gian rảnh nhất, lẽ ra tôi nên dùng nó để học vững một ngôn ngữ, rồi chọn mảng và vạch lộ trình. Nhưng tôi dành phần lớn thời gian đi làm thêm. Trong khi đó, có rất nhiều cuộc thi có thể tham gia, vừa có giải thưởng, vừa có thêm trải nghiệm để ghi vào CV. Lúc ấy tôi chưa nghĩ xa được như vậy.
 
@@ -26,11 +26,11 @@ Nhìn lại, tôi hiểu nguyên nhân không nằm ở hoàn cảnh. Tôi đã 
 
 ## Năm ba: Chọn Java và làm ra sản phẩm đầu tay
 
-Phải đến năm ba, tôi mới chọn Java để theo đuổi nghiêm túc. Tôi dành phần lớn thời gian cho việc học và cải thiện những khuyết điểm cũ. Cái giá phải trả là áp lực lớn: tôi suy nghĩ liên tục, sinh hoạt không lành mạnh, thường xuyên thiếu ngủ, kiệt quệ cả tinh thần lẫn sức lực.
+Phải đến năm ba, tôi mới chọn Java để theo đuổi nghiêm túc. Tôi dành phần lớn thời gian cho việc học và cải thiện những khuyết điểm cũ. Cái giá phải trả là áp lực lớn: Tôi suy nghĩ liên tục, sinh hoạt không lành mạnh, thường xuyên thiếu ngủ, kiệt quệ cả tinh thần lẫn sức lực.
 
 Khi GPA bắt đầu có vấn đề, tôi cố gắng học nhiều hơn rất nhiều. Tôi chủ động nhận phần lớn công việc backend trong các dự án nhóm và bài tập lớn, đồng thời kết hợp nhiều công cụ AI để hỗ trợ học tập. Nỗ lực đó không phụ tôi. Đến khoảng học kỳ 2 năm ba, tôi đã dùng được nhiều công nghệ phổ biến, vừa tự code tay để hiểu bản chất, vừa dành thời gian học thêm cấu trúc dữ liệu và giải thuật.
 
-Sản phẩm đầu tay của tôi là một sàn thương mại điện tử. Nó xử lý được những phần quan trọng như bảo mật, đăng nhập, đặt hàng, xử lý đơn hàng và hóa đơn. Qua dự án này, tôi học được rất nhiều về cơ sở dữ liệu, tư duy giải quyết bài toán, cách áp dụng công nghệ, kiến trúc và service.
+Sản phẩm đầu tay của tôi là một sàn thương mại điện tử. Nó xử lý được những phần quan trọng như bảo mật, đăng nhập, đặt hàng, xử lý đơn hàng và hóa đơn. Qua dự án này, tôi học được rất nhiều về kiến trúc hệ thống, tổ chức code, lên kế hoạch kịch bản, xử lí dữ liệu với cơ sở dữ liệu, tư duy giải quyết bài toán, cách áp dụng công nghệ, dịch vụ hệ thống.
 
 **Bài học:** một sản phẩm hoàn chỉnh dù nhỏ dạy bạn nhiều hơn mười bài tập rời rạc. Và đừng để cơ thể kiệt sức rồi mới nhận ra mình cần nghỉ ngơi.
 

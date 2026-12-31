@@ -16,7 +16,7 @@ const entries = [
   ["Location", "Nơi ở"],
   ["Back to top", "Về đầu trang"],
   ["Hanoi, Vietnam", "Hà Nội, Việt Nam"],
-  ["Backend Developer (Collaborator)", "Lập trình viên Backend Java (cộng tác viên)"],
+  ["Java Backend Developer", "Lập trình viên Backend Java"],
   ["Unable to load the portfolio. Reload the page to try again.", "Không tải được trang. Hãy tải lại để thử lại."],
 
   // About
@@ -88,7 +88,7 @@ const entries = [
   ["Unable to seek in this track.", "Không tua được bài này."],
 
   // Resume
-  ["Download previous CV (PDF)", "Tải CV bản trước (PDF)"],
+  ["View CV (PDF)", "Xem CV (PDF)"],
   ["Summary", "Tóm tắt"],
   ["Backend developer building REST APIs with Java and Spring Boot for digital identity and timestamping. Used SQL row locks to handle duplicate payment callbacks and implemented idempotent lesson submissions and a transactional outbox in personal projects.", "Lập trình viên backend xây dựng REST API bằng Java và Spring Boot cho lĩnh vực định danh số và dấu thời gian. Đã dùng SQL row lock để xử lý callback thanh toán bị gửi trùng, đồng thời triển khai cơ chế idempotent cho việc nộp bài học và transactional outbox trong các dự án cá nhân."],
   ["Experience", "Kinh nghiệm"],

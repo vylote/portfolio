@@ -1,6 +1,6 @@
 import { translate } from './i18n.js';
 
-export function setupRecordPlayer(player, tracks = []) {
+export function setupRecordPlayer(player, { tracks = [], defaultVolume = 1 } = {}) {
   if (!player || !tracks.length) return () => {};
 
   const audio = player.querySelector("[data-record-audio]");
@@ -18,7 +18,12 @@ export function setupRecordPlayer(player, tracks = []) {
   const mute = player.querySelector("[data-record-mute]");
   const volumeIcon = mute.querySelector("use");
 
+  const initialVolume = Number.isFinite(defaultVolume) ? Math.max(0, Math.min(1, defaultVolume)) : 1;
+  audio.volume = initialVolume;
+  let lastAudibleVolume = initialVolume || 0.5;
+
   function updateVolume() {
+    if (audio.volume > 0) lastAudibleVolume = audio.volume;
     const silent = audio.muted || audio.volume === 0;
     volume.value = silent ? 0 : audio.volume;
     mute.setAttribute("aria-label", translate(silent ? "Unmute" : "Mute"));
@@ -27,7 +32,7 @@ export function setupRecordPlayer(player, tracks = []) {
 
   mute.addEventListener("click", () => {
     if (audio.volume === 0) {
-      audio.volume = 0.5;
+      audio.volume = lastAudibleVolume;
       audio.muted = false;
     }
     else audio.muted = !audio.muted;

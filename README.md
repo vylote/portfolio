@@ -26,6 +26,7 @@ Each project opens a detail panel showing its features, technologies, screenshot
 ## Update the site
 
 - [portfolio.config.js](portfolio.config.js) — Profile details, banner and crop, playlist, tab order, theme colors, and default language.
+  Set `profile.recordPlayer.defaultVolume` from `0` (silent) to `1` (maximum).
 - [partials/](partials/) — Sidebar and page content. Edit [partials/resume.html](partials/resume.html) to sync the web résumé with [resume.tex](resume.tex).
 - [partials/blog.html](partials/blog.html) — Add a `<template data-blog-article>`
   after a blog card button, inside the same list item, to provide its full article.
@@ -38,3 +39,10 @@ The language and light/dark switches remember the visitor's preferences.
 ## Credits and license
 
 Based on the MIT-licensed [vCard template by codewithsadee](https://github.com/codewithsadee/vcard-personal-portfolio). See [LICENSE](LICENSE) for the template license and [Lucide license](assets/icons/lucide-LICENSE.txt) for Lucide icons.
+
+### Seasonal effects
+
+Set `seasonal.activePreset` in `portfolio.config.js` to `'christmas'`, `'tet'` or `null` to disable both effects. Add another entry under `seasonal.presets` to define a new occasion. Each preset can include either or both effects:
+
+- `falling` controls the groups of falling particles. Set `glyph` for a character or emoji, `image` for a local asset, or omit both for a dot. Set each group's count, size, opacity range, drift range and crossing time.
+- `horizontal` specifies the SVG, PNG, WebP or GIF that crosses the screen. Its settings control the first delay, crossing time and pause between crossings.
