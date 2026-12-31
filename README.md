@@ -1,74 +1,38 @@
-# vCard - Personal portfolio
+# Vy's Portfolio
 
-![GitHub repo size](https://img.shields.io/github/repo-size/codewithsadee/vcard-personal-portfolio)
-![GitHub stars](https://img.shields.io/github/stars/codewithsadee/vcard-personal-portfolio?style=social)
-![GitHub forks](https://img.shields.io/github/forks/codewithsadee/vcard-personal-portfolio?style=social)
-[![Twitter Follow](https://img.shields.io/twitter/follow/codewithsadee_?style=social)](https://twitter.com/intent/follow?screen_name=codewithsadee_)
-[![YouTube Video Views](https://img.shields.io/youtube/views/SoxmIlgf2zM?style=social)](https://youtu.be/SoxmIlgf2zM)
+Personal portfolio for **Lê Thanh Vy**, a Java backend developer based in Hanoi. The site includes an introduction, a bilingual résumé, project demos and screenshots, and a personal profile.
 
-vCard is a fully responsive personal portfolio website, responsive for all devices, built using HTML, CSS, and JavaScript.
+## Run locally
 
-## Demo
+Requires Python 3. From the project directory on Linux or macOS:
 
-![vCard Desktop Demo](./website-demo-image/desktop.png "Desktop Demo")
-![vCard Mobile Demo](./website-demo-image/mobile.png "Mobile Demo")
-
-## Prerequisites
-
-Before you begin, ensure you have met the following requirements:
-
-* [Git](https://git-scm.com/downloads "Download Git") must be installed on your operating system.
-
-## Installing vCard
-
-To install **vCard**, follow these steps:
-
-Linux and macOS:
-
-```bash
-sudo git clone https://github.com/codewithsadee/vcard-personal-portfolio.git
+```sh
+./run
 ```
 
-Windows:
+Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Use `./run 8080` for a different port or press Ctrl+C to stop. On Windows, run `py -3 -m http.server 8000 --bind 127.0.0.1` from the project directory.
 
-```bash
-git clone https://github.com/codewithsadee/vcard-personal-portfolio.git
-```
+The site uses HTML, CSS, and JavaScript modules. It loads the page fragments over HTTP and requires no build step.
 
-## Customize this portfolio
+## Featured projects
 
-Edit `portfolio.config.js` and reload the local site.
+- [Ecommerce](https://github.com/vylote/ecommerce_project) — Marketplace with product search, checkout, and seller tools.
+- [Anhlingo](https://github.com/vylote/Multi-platform-English-learning-system) — English learning on web and Android, with guided lessons, timed quizzes, and dictionary lookup.
+- [TIMS](https://github.com/vylote/agile-scrum_traffic) — Traffic incident reporting, rescue dispatch, and live vehicle tracking.
+- **Public Transit Journey Planner** — Private graduation project in development for comparing Hanoi bus journeys.
 
-- `profile` controls the sidebar, Profile banner, and Resume PDF link. Use
-  `YYYY-MM-DD` for birthdays and an international number for the phone.
-- `theme.defaultMode` sets the initial appearance (`system`, `light`, or
-  `dark`). `theme.cssVariables` defines the base palette and
-  `theme.darkOverrides` defines the dark palette. The switch remembers
-  the visitor's choice.
-- `theme.fontFamily` controls the site's font. Set `theme.googleFont` to the
-  Google Fonts family and weights, or leave it empty for a system font.
-- `theme.cssVariables` controls colors, gradients, and panel rounding using
-  the CSS variables in `assets/css/style.css`. Edit the stylesheet for layout
-  and responsive rules.
-- `site.sections` controls the tab labels and order. Each section ID maps to
-  `partials/<id>.html` and must match the root element's `data-page` value.
-- `site.defaultLanguage` selects English (`en`) or Vietnamese (`vi`) for
-  first-time visits. The language switch remembers each visitor's choice.
-- Vietnamese translations live in `assets/i18n/vi.js`. When updating text in
-  a partial, update its matching English source and Vietnamese translation
-  in that catalog. English is the fallback for a missing translation.
-- Edit a tab in its own file under `partials/`. For Resume, use
-  `partials/resume.html` when `resume.tex` changes.
-- `index.html` holds the shared page shell. `assets/js/main.js` loads the
-  fragments and initializes the feature modules.
+Each project opens a detail panel showing its features, technologies, screenshots, and available links.
 
-Run `./run` from the project directory and open `http://127.0.0.1:8000/`.
-Press Ctrl+C to stop. To use another port, run `./run 8080`.
+## Update the site
 
-## Contact
+- [portfolio.config.js](portfolio.config.js) — Profile details, banner and crop, playlist, tab order, theme colors, and default language.
+- [partials/](partials/) — Sidebar and page content. Edit [partials/resume.html](partials/resume.html) to sync the web résumé with [resume.tex](resume.tex).
+- [assets/i18n/vi.js](assets/i18n/vi.js) — Vietnamese translations keyed by their English source text. Update both when changing copy.
+- [assets/css/style.css](assets/css/style.css) — Layout and responsive styles.
+- [assets/js/main.js](assets/js/main.js) — Loads page fragments and initializes the feature modules.
 
-If you want to contact me you can reach me at [Twitter](https://www.x.com/codewithsadee_).
+The language and light/dark switches remember the visitor's preferences.
 
-## License
+## Credits and license
 
-MIT
+Based on the MIT-licensed [vCard template by codewithsadee](https://github.com/codewithsadee/vcard-personal-portfolio). See [LICENSE](LICENSE) for the template license and [Lucide license](assets/icons/lucide-LICENSE.txt) for Lucide icons.
