@@ -27,22 +27,21 @@
 
 <body>
   <main data-site hidden>
+    <div class="language-switch">
+      <div role="group" aria-label="Language">
+        <button type="button" lang="vi" data-language="vi" aria-label="Tiếng Việt" aria-pressed="false">VI</button>
+        <button type="button" lang="en" data-language="en" aria-label="English" aria-pressed="true">EN</button>
+      </div>
+      <button class="theme-switch" type="button" role="switch" aria-checked="false"
+        aria-label="Dark mode" data-theme-switch>
+        <span class="theme-switch-sky" aria-hidden="true"></span>
+        <span class="theme-switch-orb" aria-hidden="true"></span>
+      </button>
+    </div>
     <template data-sidebar-slot></template>
     <div class="main-content">
       <nav class="navbar" aria-label="Main navigation">
-        <ul class="navbar-list">
-          <li class="language-switch" data-language-switch>
-            <div role="group" aria-label="Language">
-              <button type="button" lang="vi" data-language="vi" aria-label="Tiếng Việt" aria-pressed="false">VI</button>
-              <button type="button" lang="en" data-language="en" aria-label="English" aria-pressed="true">EN</button>
-            </div>
-            <button class="theme-switch" type="button" role="switch" aria-checked="false"
-              aria-label="Dark mode" data-theme-switch>
-              <span class="theme-switch-sky" aria-hidden="true"></span>
-              <span class="theme-switch-orb" aria-hidden="true"></span>
-            </button>
-          </li>
-        </ul>
+        <ul class="navbar-list"></ul>
       </nav>
       <template data-page-slot></template>
     </div>

@@ -196,6 +196,11 @@ const entries = [
   ["TIMS public sign-in screen", "Màn hình đăng nhập TIMS"],
   ["Concept map comparing an express route and a direct bus route in Hanoi", "Bản đồ ý tưởng so sánh tuyến nhanh và tuyến đi thẳng tại Hà Nội"],
 
+  ["Expand reader", "Mở rộng khung đọc"],
+  ["Restore reader", "Thu nhỏ khung đọc"],
+  ["Close reader", "Đóng khung đọc"],
+  ["This is a preview. The full article has not been published yet.", "Đây là bản xem trước. Bài viết đầy đủ chưa được đăng."],
+
   // Existing blog template
   ["Design", "Thiết kế"],
   ["Fab 23, 2022", "23/02/2022"],

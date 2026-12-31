@@ -27,6 +27,8 @@ Each project opens a detail panel showing its features, technologies, screenshot
 
 - [portfolio.config.js](portfolio.config.js) — Profile details, banner and crop, playlist, tab order, theme colors, and default language.
 - [partials/](partials/) — Sidebar and page content. Edit [partials/resume.html](partials/resume.html) to sync the web résumé with [resume.tex](resume.tex).
+- [partials/blog.html](partials/blog.html) — Add a `<template data-blog-article>`
+  after a blog card button, inside the same list item, to provide its full article.
 - [assets/i18n/vi.js](assets/i18n/vi.js) — Vietnamese translations keyed by their English source text. Update both when changing copy.
 - [assets/css/style.css](assets/css/style.css) — Layout and responsive styles.
 - [assets/js/main.js](assets/js/main.js) — Loads page fragments and initializes the feature modules.

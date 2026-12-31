@@ -1,3 +1,4 @@
+import { setupBlogReader } from './blog.js';
 import { setupTheme } from './theme.js';
 import { portfolioConfig } from '../../portfolio.config.js';
 import { setupSidebar, setupTestimonials } from './script.js';
@@ -22,7 +23,7 @@ async function loadPartial(name) {
 }
 
 function mountPages(pages, sections, initialPage) {
-  const languageSwitch = document.querySelector('[data-language-switch]');
+  const navigation = document.querySelector('.navbar-list');
 
   for (const [index, page] of pages.entries()) {
     const { id, label } = sections[index];
@@ -42,7 +43,7 @@ function mountPages(pages, sections, initialPage) {
     if (active) button.setAttribute('aria-current', 'page');
 
     item.append(button);
-    languageSwitch.before(item);
+    navigation.append(item);
   }
 
   document.querySelector('[data-page-slot]').replaceWith(...pages);
@@ -66,6 +67,7 @@ async function main() {
   setupSidebar();
   setupTestimonials();
   setupProjects();
+  setupBlogReader();
   setupBackToTop();
   const stopRecord = setupRecordPlayer(
     document.querySelector('[data-record-player]'),
