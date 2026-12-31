@@ -1437,7 +1437,24 @@ body:has(.project-dialog[open], .blog-reader[open]) { overflow: hidden; }
   gap: 20px;
 }
 
-.blog-reader[data-expanded] {
+.blog-reader[open] {
+  display: flex;
+  flex-direction: column;
+  width: min(840px, calc(100% - 32px));
+  max-height: min(850px, calc(100dvh - 48px));
+  overflow: hidden;
+}
+
+.reader-header { flex-shrink: 0; }
+
+.reader-scroll {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.blog-reader[open][data-expanded] {
   width: 100%;
   height: 100dvh;
   max-width: none;
@@ -1445,7 +1462,7 @@ body:has(.project-dialog[open], .blog-reader[open]) { overflow: hidden; }
   border-radius: 0;
 }
 
-.reader-actions { display: flex; gap: 6px; }
+.reader-actions { display: flex; flex-shrink: 0; gap: 6px; }
 
 .reader-actions svg {
   width: 18px;
@@ -1464,11 +1481,17 @@ body:has(.project-dialog[open], .blog-reader[open]) { overflow: hidden; }
   line-height: 1.7;
 }
 
+.blog-reader[data-expanded] .reader-content {
+  max-width: 116ch;
+  padding-inline: clamp(14px, 2vw, 28px);
+}
+
 .reader-content > * + * { margin-top: 16px; }
 
 .reader-content img {
   max-width: 100%;
-  max-height: 42dvh;
+  height: auto;
+  max-height: 36dvh;
   margin-inline: auto;
   object-fit: contain;
   border-radius: var(--panel-radius);

@@ -6,6 +6,7 @@ export function setupBlogReader() {
 
   const title = reader.querySelector('#blog-reader-title');
   const content = reader.querySelector('[data-blog-content]');
+  const scrollArea = reader.querySelector('[data-blog-scroll]');
   const expand = reader.querySelector('[data-blog-expand]');
 
   function setExpanded(expanded) {
@@ -44,7 +45,7 @@ export function setupBlogReader() {
 
       setExpanded(false);
       reader.showModal();
-      reader.scrollTop = 0;
+      scrollArea.scrollTop = 0;
     });
   }
 
