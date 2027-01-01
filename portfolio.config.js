@@ -106,7 +106,7 @@ export const portfolioConfig = {
   },
 
   theme: {
-    defaultMode: 'system',
+    defaultMode: 'dark',
     // Set googleFont to '' when using a system font.
     fontFamily: "'JetBrains Mono', ui-monospace, Consolas, monospace",
     googleFont: 'JetBrains Mono:wght@400;500;600;700',
