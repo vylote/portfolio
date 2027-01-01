@@ -37,6 +37,12 @@
   overflow: hidden;
 }
 
+.avatar-box img {
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 38%;
+}
+
 .info-content .name {
   color: var(--white-2);
   font-size: clamp(28px, 2.1vw, 32px);
@@ -221,7 +227,7 @@
 
   .avatar-box { border-radius: 30px; }
 
-  .avatar-box img { width: 120px; }
+  .avatar-box img { width: 136px; }
 
   .info_more-btn {
     top: -30px;
@@ -260,7 +266,7 @@
 
   .sidebar-info { flex-direction: column; }
 
-  .avatar-box img { width: 150px; }
+  .avatar-box img { width: 170px; }
 
   .info-content .name {
     white-space: nowrap;

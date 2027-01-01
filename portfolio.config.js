@@ -87,7 +87,7 @@ export const portfolioConfig = {
       vi: 'Hãy mơ về những giấc mơ khi bạn ngủ, nhưng phải sống trong giấc mơ khi bạn thức dậy',
     },
     role: 'Java Backend Developer',
-    avatar: './assets/images/profile/jack.webp',
+    avatar: './assets/images/profile/le-thanh-vy-avatar.jpg',
     email: 'antran064969@gmail.com',
     phone: '+84 343 238 074',
     birthday: '2005-02-28',
