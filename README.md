@@ -27,7 +27,7 @@ Each project opens a detail panel showing its features, technologies, screenshot
 
 - [portfolio.config.js](portfolio.config.js) — Profile details, banner and crop, playlist, tab order, theme colors, and default language.
   Set `profile.recordPlayer.defaultVolume` from `0` (silent) to `1` (maximum).
-- [partials/](partials/) — Sidebar and page content. Edit [partials/resume.html](partials/resume.html) to sync the web résumé with [resume.tex](resume.tex).
+- [partials/](partials/) — Sidebar and page content. Edit [partials/resume.html](partials/resume.html) to sync the web résumé with [resume.tex](docs/sources/resume.tex).
 - [partials/blog.html](partials/blog.html) — Add a `<template data-blog-article>`
   after a blog card button, inside the same list item, to provide its full article.
 - [assets/i18n/vi.js](assets/i18n/vi.js) — Vietnamese translations keyed by their English source text. Update both when changing copy.
@@ -35,6 +35,8 @@ Each project opens a detail panel showing its features, technologies, screenshot
 - [assets/js/main.js](assets/js/main.js) — Loads page fragments and initializes the feature modules.
 
 The language and light/dark switches remember the visitor's preferences.
+
+Site images are grouped under `assets/images/` by feature, and the CV and roadmap PDFs are in `assets/documents/`. Editable originals and unused article image variants are under `docs/sources/`.
 
 ## Credits and license
 

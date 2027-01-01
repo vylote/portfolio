@@ -71,14 +71,14 @@ export const portfolioConfig = {
       vi: 'Hãy mơ về những giấc mơ khi bạn đang ngủ, nhưng phải sống trong giấc mơ khi bạn đã thức dậy',
     },
     role: 'Java Backend Developer',
-    avatar: './assets/images/jack.webp',
+    avatar: './assets/images/profile/jack.webp',
     email: 'antran064969@gmail.com',
     phone: '+84 343 238 074',
     birthday: '2005-02-28',
     location: 'Hanoi, Vietnam',
     // Use a local image/GIF path or an HTTPS URL. Leave src empty for the default banner.
     contactBanner: {
-      src: './assets/images/natsuki-subaru-smile.gif',
+      src: './assets/images/profile/natsuki-subaru-smile.gif',
       alt: 'Natsuki Subaru smiling',
       // Horizontal and vertical crop position.
       position: '50% 35%',
@@ -92,7 +92,7 @@ export const portfolioConfig = {
         },
       ],
     },
-    resume: './fresher_java_real_ex.pdf',
+    resume: './assets/documents/fresher_java_real_ex.pdf',
     socials: [
       { label: 'GitHub', icon: 'logo-github', url: 'https://github.com/vylote' },
       { label: 'Facebook', icon: 'logo-facebook', url: 'https://www.facebook.com/thanhvy280205' },
