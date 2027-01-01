@@ -50,3 +50,7 @@ Set `seasonal.activePreset` in `portfolio.config.js` to `'christmas'`, `'tet'` o
 - `horizontal` specifies the SVG, PNG, WebP or GIF that crosses the screen. Its settings control the first delay, crossing time and pause between crossings.
 
 Technology icons in `assets/icons/tech/` come from [Devicon](https://github.com/devicons/devicon/tree/v2.16.0). See the bundled [license](assets/icons/tech/LICENSE).
+
+### Contact form
+
+Set `contactForm.endpoint` in `portfolio.config.js` to your public form endpoint. For Formspree, create a form, verify the destination email, and paste its `https://formspree.io/f/…` URL. The endpoint must accept form data from the portfolio origin and allow its response to be read over CORS. Keep private API keys out of the configuration.

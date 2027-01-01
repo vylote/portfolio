@@ -41,9 +41,7 @@ export function applyPortfolioConfig({ profile, theme }) {
   const phone = field('phone');
   phone.textContent = profile.phone;
   phone.href = `tel:${profile.phone.replace(/[^+\d]/g, '')}`;
-  const compose = new URL('https://mail.google.com/mail/');
-  compose.search = new URLSearchParams({ view: 'cm', fs: '1', to: profile.email });
-  field('email-cta').href = compose.href;
+
 
   for (const location of document.querySelectorAll('[data-profile="location"]')) {
     location.textContent = profile.location;

@@ -1,8 +1,8 @@
-/* Shared project and blog dialog styles */
+/* Shared dialog styles */
 
-body:has(.project-dialog[open], .blog-reader[open]) { overflow: hidden; }
+body:has(.project-dialog[open], .blog-reader[open], .contact-dialog[open]) { overflow: hidden; }
 
-:is(.project-dialog, .blog-reader) {
+:is(.project-dialog, .blog-reader, .contact-dialog) {
   position: fixed;
   inset: 0;
   width: min(760px, calc(100% - 24px));
@@ -18,9 +18,9 @@ body:has(.project-dialog[open], .blog-reader[open]) { overflow: hidden; }
   box-shadow: var(--shadow-5);
 }
 
-:is(.project-dialog, .blog-reader)::backdrop { background: rgb(0 0 0 / 55%); }
+:is(.project-dialog, .blog-reader, .contact-dialog)::backdrop { background: rgb(0 0 0 / 55%); }
 
-:is(.project-dialog-header, .reader-header) {
+:is(.project-dialog-header, .reader-header, .contact-dialog-header) {
   position: sticky;
   top: 0;
   z-index: 1;

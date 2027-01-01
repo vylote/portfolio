@@ -193,7 +193,46 @@
 
   <div class="about-actions">
     <a class="about-action about-action-primary" data-profile="resume" download>Download CV (PDF)</a>
-    <a class="about-action" data-profile="email-cta" target="_blank" rel="noopener">Contact me</a>
+    <button class="about-action" type="button" data-contact-open aria-haspopup="dialog">Contact me</button>
   </div>
+
+  <dialog class="contact-dialog" aria-labelledby="contact-dialog-title" data-contact-dialog>
+    <div class="contact-dialog-header">
+      <h3 class="h3" id="contact-dialog-title">Send a message</h3>
+      <button class="project-icon-button" type="button" data-contact-close aria-label="Close contact form">×</button>
+    </div>
+    <form class="contact-message-form" data-contact-form method="post" novalidate>
+      <label>
+        <span>Your name</span>
+        <input name="name" autocomplete="name" placeholder="Alex Nguyen" required aria-describedby="contact-name-error" maxlength="100" autofocus>
+        <span id="contact-name-error" class="contact-field-error" role="alert" hidden></span>
+      </label>
+      <label>
+        <span>Your email</span>
+        <input type="email" name="email" autocomplete="email" placeholder="alex@example.com" required maxlength="254"
+          aria-describedby="contact-email-error"
+          pattern="(?=[^@]{1,64}@)[^.@]+(?:\.[^.@]+)*@.+\.[a-zA-Z]{2,63}">
+        <span id="contact-email-error" class="contact-field-error" role="alert" hidden></span>
+      </label>
+      <label>
+        <span>Message</span>
+        <textarea name="message" placeholder="What would you like to discuss?" rows="5" required aria-describedby="contact-message-error" maxlength="3000"></textarea>
+        <span id="contact-message-error" class="contact-field-error" role="alert" hidden></span>
+      </label>
+      <button class="contact-message-submit" type="submit">Send message</button>
+      <p class="contact-message-status" data-contact-status role="status" hidden></p>
+    </form>
+  </dialog>
+
+  <dialog class="contact-dialog" aria-labelledby="contact-success-title"
+    aria-describedby="contact-success-description" data-contact-success>
+    <div class="contact-dialog-header">
+      <h3 class="h3" id="contact-success-title">Message sent.</h3>
+    </div>
+    <form class="contact-message-form" method="dialog">
+      <p class="contact-message-status" id="contact-success-description">Thanks for reaching out!</p>
+      <button class="contact-message-submit" type="submit" autofocus>OK</button>
+    </form>
+  </dialog>
 
 </article>

@@ -11,6 +11,11 @@ export const portfolioConfig = {
     ],
   },
 
+  contactForm: {
+    // Set to your public form endpoint, for example https://formspree.io/f/<form-id>.
+    endpoint: 'https://formspree.io/f/moewbbyz',
+  },
+
   seasonal: {
     activePreset: 'christmas', // 'christmas', 'tet', or null
     presets: {

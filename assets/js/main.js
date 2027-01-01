@@ -1,3 +1,4 @@
+import { setupContactForm } from './contact-form.js';
 import { setupSeasonalBackground } from './seasonal-background.js';
 import { setupFallingParticles } from './falling-particles.js';
 import { setupHorizontalPass } from './horizontal-pass.js';
@@ -71,6 +72,7 @@ async function main() {
   setupTestimonials();
   setupProjects();
   setupBlogReader();
+  setupContactForm(portfolioConfig.contactForm);
   setupBackToTop();
   const stopRecord = setupRecordPlayer(
     document.querySelector('[data-record-player]'),
