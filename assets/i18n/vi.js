@@ -1,5 +1,12 @@
 const entries = [
   // Navigation and shared controls
+  ["Search by title", "Tìm theo tiêu đề"],
+  ["Enter a title", "Nhập tiêu đề"],
+  ["All hashtags", "Tất cả hashtag"],
+  ["Sort by date", "Sắp xếp theo ngày"],
+  ["Newest first", "Mới nhất trước"],
+  ["Oldest first", "Cũ nhất trước"],
+  ["No matching posts.", "Không tìm thấy bài viết phù hợp."],
   ["About", "Giới thiệu"],
   ["About me", "Giới thiệu"],
   ["Resume", "Hồ sơ"],
