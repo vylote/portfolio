@@ -37,6 +37,18 @@ export function setupProjects() {
     });
   }
 
+  const projectCards = [...document.querySelectorAll("[data-project-open]")];
+  for (const button of document.querySelectorAll("[data-featured-project]")) {
+    const card = projectCards.find(item => item.dataset.projectOpen === button.dataset.featuredProject);
+    if (!card) continue;
+
+    button.addEventListener("click", () => {
+      document.querySelector('[data-nav-link="projects"]').click();
+      card.focus({ preventScroll: true });
+      card.click();
+    });
+  }
+
   projectDialog.querySelector("[data-project-prev]").addEventListener("click", () => moveProjectSlide(-1));
   projectDialog.querySelector("[data-project-next]").addEventListener("click", () => moveProjectSlide(1));
 

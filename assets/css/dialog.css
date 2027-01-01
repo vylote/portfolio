@@ -1,0 +1,47 @@
+/* Shared project and blog dialog styles */
+
+body:has(.project-dialog[open], .blog-reader[open]) { overflow: hidden; }
+
+:is(.project-dialog, .blog-reader) {
+  position: fixed;
+  inset: 0;
+  width: min(760px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--jet);
+  border-radius: 12px;
+  background: var(--eerie-black-2);
+  color: var(--light-gray);
+  box-shadow: var(--shadow-5);
+}
+
+:is(.project-dialog, .blog-reader)::backdrop { background: rgb(0 0 0 / 55%); }
+
+:is(.project-dialog-header, .reader-header) {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px clamp(14px, 3vw, 24px);
+  border-bottom: 1px solid var(--jet);
+  background: var(--eerie-black-2);
+}
+
+.project-icon-button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--jet);
+  border-radius: var(--panel-radius);
+  color: var(--white-2);
+  font-size: 22px;
+}
+
+.project-icon-button:is(:hover, :focus-visible) { border-color: var(--vegas-gold); }

@@ -1,0 +1,197 @@
+/* Profile record player */
+
+.record-player {
+  --record-glass: rgb(17 20 24 / 68%);
+  --record-control-glass: rgb(255 255 255 / 12%);
+  position: absolute;
+  inset-inline: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.record-player[hidden] { display: none; }
+
+.record-disc {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--record-glass);
+  color: var(--lime-highlight, #8bbde4);
+  pointer-events: auto;
+}
+
+.record-disc svg {
+  display: block;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.1;
+  background:
+    radial-gradient(circle, #1b1b1b 0 8%, var(--lime-highlight) 9% 23%, transparent 24%),
+    conic-gradient(from 30deg, #292b2a, #51544d, #1f201f, #51544d, #292b2a);
+  animation: record-spin 2.8s linear infinite paused;
+}
+
+.record-player[data-playing] .record-disc svg { animation-play-state: running; }
+
+@keyframes record-spin {
+  to { transform: rotate(1turn); }
+}
+
+.record-panel {
+  min-width: 0;
+  max-width: 320px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: var(--record-glass);
+  backdrop-filter: blur(8px);
+  color: var(--sidebar-text, #fff);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-18px);
+  transition: opacity 180ms ease, transform 220ms ease, visibility 220ms;
+}
+
+.record-player[data-open] .record-panel {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.record-title {
+  font-size: var(--fs-8);
+  overflow-wrap: anywhere;
+}
+
+.record-progress {
+  width: 100%;
+  margin-block: 4px 0;
+  height: 14px;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.record-progress::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--lime-highlight) var(--record-progress, 0%), #74746c var(--record-progress, 0%));
+}
+
+.record-progress::-webkit-slider-thumb {
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--lime-highlight);
+}
+
+.record-progress::-moz-range-track { height: 3px; background: #74746c; }
+.record-progress::-moz-range-progress { height: 3px; background: var(--lime-highlight); }
+.record-progress::-moz-range-thumb { width: 11px; height: 11px; border: 0; background: var(--lime-highlight); }
+
+.record-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 10px;
+}
+
+.record-time { font-size: var(--fs-8); white-space: nowrap; }
+.record-actions { display: flex; flex-wrap: wrap; gap: 2px; }
+
+.record-actions button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  color: var(--sidebar-text, #fff);
+}
+
+.record-actions button:enabled:hover,
+.record-actions button:focus-visible { background: var(--record-control-glass); }
+
+.record-actions button:disabled { opacity: 0.35; cursor: default; }
+
+.record-actions svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.record-volume {
+  display: flex;
+  align-items: center;
+  width: 106px;
+}
+
+.record-volume > button { border-radius: 50%; }
+
+.record-volume-slider {
+  display: flex;
+  align-items: center;
+  width: 76px;
+  height: 30px;
+  padding-inline: 6px 10px;
+  border-radius: 0 15px 15px 0;
+  background: var(--record-control-glass);
+  opacity: 0;
+  visibility: hidden;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: opacity 160ms ease, transform 160ms ease, visibility 160ms;
+}
+
+.record-volume:hover .record-volume-slider,
+.record-volume:has(:focus-visible) .record-volume-slider {
+  opacity: 1;
+  visibility: visible;
+  transform: scaleX(1);
+}
+
+.record-volume:hover > button,
+.record-volume:has(:focus-visible) > button {
+  border-radius: 15px 0 0 15px;
+  background: var(--record-control-glass);
+}
+
+.record-volume-slider input {
+  width: 100%;
+  min-width: 0;
+  accent-color: var(--lime-highlight, #8bbde4);
+  cursor: pointer;
+}
+
+@media (hover: none) {
+  .record-volume:focus-within .record-volume-slider {
+    opacity: 1;
+    visibility: visible;
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .record-volume-slider { transition: none; }
+}
+
+.record-status { font-size: var(--fs-8); color: var(--sidebar-text, #fff); }
+
+@media (prefers-reduced-motion: reduce) {
+  .record-panel { transition: none; }
+  .record-disc svg { animation: none; }
+}

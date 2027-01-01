@@ -24,12 +24,12 @@ export function setupFallingParticles(config) {
       } else {
         particle.classList.add('falling-dot');
       }
-      particle.style.left = `${Math.random() * 100}%`;
+      particle.style.setProperty('--particle-left', `${Math.random() * 100}%`);
       particle.style.setProperty('--particle-size', `${settings.sizePx}px`);
       particle.style.setProperty('--particle-drift', `${randomBetween(settings.driftPx)}px`);
-      particle.style.opacity = randomBetween(settings.opacity);
-      particle.style.animationDuration = `${settings.durationMs}ms`;
-      particle.style.animationDelay = `${randomBetween(config.spawnDelayMs)}ms`;
+      particle.style.setProperty('--particle-opacity', randomBetween(settings.opacity));
+      particle.style.setProperty('--particle-duration', `${settings.durationMs}ms`);
+      particle.style.setProperty('--particle-delay', `${randomBetween(config.spawnDelayMs)}ms`);
       layer.append(particle);
     }
   }

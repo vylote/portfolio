@@ -17,6 +17,8 @@ export function applyPortfolioConfig({ profile, theme }) {
   const avatar = field('avatar');
   const name = field('name');
   const slogan = field('slogan');
+  const birthday = field('birthday');
+  birthday.dateTime = profile.birthday;
   avatar.src = profile.avatar;
 
   function updateProfileLanguage() {
@@ -26,25 +28,22 @@ export function applyPortfolioConfig({ profile, theme }) {
     name.textContent = displayName;
     name.title = displayName;
     slogan.textContent = profile.slogan[language] ?? profile.slogan.en;
+    birthday.textContent = new Intl.DateTimeFormat(language, {
+      dateStyle: 'long',
+      timeZone: 'UTC',
+    }).format(new Date(profile.birthday));
   }
   updateProfileLanguage();
   document.addEventListener('portfolio-language-change', updateProfileLanguage);
   field('role').textContent = profile.role;
   field('email').textContent = profile.email;
   field('email').href = `mailto:${profile.email}`;
-  field('phone').textContent = profile.phone;
-  field('phone').href = `tel:${profile.phone.replace(/[^+\d]/g, '')}`;
-
-  const birthday = field('birthday');
-  birthday.dateTime = profile.birthday;
-  function updateBirthday() {
-    birthday.textContent = new Intl.DateTimeFormat(document.documentElement.lang, {
-      dateStyle: 'long',
-      timeZone: 'UTC',
-    }).format(new Date(profile.birthday));
-  }
-  updateBirthday();
-  document.addEventListener('portfolio-language-change', updateBirthday);
+  const phone = field('phone');
+  phone.textContent = profile.phone;
+  phone.href = `tel:${profile.phone.replace(/[^+\d]/g, '')}`;
+  const compose = new URL('https://mail.google.com/mail/');
+  compose.search = new URLSearchParams({ view: 'cm', fs: '1', to: profile.email });
+  field('email-cta').href = compose.href;
 
   for (const location of document.querySelectorAll('[data-profile="location"]')) {
     location.textContent = profile.location;
@@ -53,13 +52,15 @@ export function applyPortfolioConfig({ profile, theme }) {
   const banner = field('contact-banner');
   if (profile.contactBanner?.src) {
     banner.alt = profile.contactBanner.alt ?? '';
-    banner.style.objectPosition = profile.contactBanner.position ?? '50% 50%';
+    banner.style.setProperty('--profile-banner-position', profile.contactBanner.position ?? '50% 50%');
     banner.addEventListener('error', () => { banner.hidden = true; }, { once: true });
     banner.src = profile.contactBanner.src;
     banner.hidden = false;
   }
 
-  field('resume').href = profile.resume;
+  for (const link of document.querySelectorAll('[data-profile="resume"]')) {
+    link.href = profile.resume;
+  }
 
   const socials = field('socials');
   for (const { label, icon, url } of profile.socials) {

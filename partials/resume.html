@@ -2,7 +2,7 @@
 
   <header>
     <h2 class="h2 article-title">Resume</h2>
-    <a class="resume-link" data-profile="resume" target="_blank" rel="noopener">View CV (PDF)</a>
+    <a class="resume-link" data-profile="resume" target="_blank" rel="noopener"><span>View CV (PDF)</span><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons/resume.svg#external"></use></svg></a>
   </header>
 
   <section class="resume-summary">
@@ -18,105 +18,7 @@
     </p>
   </section>
 
-  <section class="timeline">
-    <div class="title-wrapper">
-      <svg class="resume-section-icon" aria-hidden="true" focusable="false">
-        <use href="./assets/icons/resume.svg#experience"></use>
-      </svg>
-      <h3 class="h3">Experience</h3>
-    </div>
-
-    <p class="timeline-text resume-employer">
-      Softdreams Technology Investment and Trading Joint Stock Company · Hanoi, Vietnam
-    </p>
-
-    <ol class="timeline-list">
-      <li class="timeline-item">
-        <h4 class="h4 timeline-item-title">Backend Developer (Collaborator)</h4>
-        <span>Nov 2026 — Present</span>
-        <h5 class="h5 resume-project-title">DVA — Data Validation Authority</h5>
-        <p class="timeline-text">Java, Spring Boot, MariaDB, MongoDB, RabbitMQ, Angular</p>
-        <h6 class="resume-detail-heading">Evidence and Timestamping</h6>
-        <ul class="timeline-text resume-details">
-          <li>Implemented evidence record renewal for RFC 4998 and RFC 6283, including SHA-512 hash tree upgrades.</li>
-          <li>Added JUnit tests for XML evidence record renewal.</li>
-          <li>Built the RetrieveTrace API for document audit trails.</li>
-          <li>Updated the submission evidence API to expose separate download metadata for signed XML and P7S files.</li>
-        </ul>
-        <h6 class="resume-detail-heading">Document Delivery</h6>
-        <ul class="timeline-text resume-details">
-          <li>Implemented four-corner document delivery from VNeID sender verification to recipient download.</li>
-          <li>Built partner-specific document email templates.</li>
-        </ul>
-        <h6 class="resume-detail-heading">Customer and Plans</h6>
-        <ul class="timeline-text resume-details">
-          <li>Updated customer creation and listing APIs with partner-scoped search and national ID (CCCD) validation.</li>
-          <li>Built the Angular service plan assignment screen and updated the Spring Boot API.</li>
-          <li>Fixed expiry calculations to include bonus days at activation and keep renewal history in sync.</li>
-          <li>Fixed a race condition that left refunded credits on inactive plans after failed submissions.</li>
-          <li>Used quota logs and row locks to retry failed plan activation on the next request after a successful submission.</li>
-        </ul>
-        <h6 class="resume-detail-heading">Testing and Debugging</h6>
-        <ul class="timeline-text resume-details">
-          <li>Used Mockito to simulate database failures and rejected async tasks, exposing a gap in quota recovery.</li>
-          <li>Correlated RabbitMQ deliveries with MongoDB logs and MariaDB records to isolate a template mismatch.</li>
-        </ul>
-        <h5 class="h5 resume-project-title">EasyTSA — Timestamp Issuance, Verification and Renewal</h5>
-        <p class="timeline-text">Java, Spring Boot, Bouncy Castle</p>
-        <ul class="timeline-text resume-details">
-          <li>Checked signing certificates and hash algorithms against RFC 3161 service policies using Bouncy Castle.</li>
-        </ul>
-      </li>
-
-      <li class="timeline-item">
-        <h4 class="h4 timeline-item-title">Backend Java Intern</h4>
-        <span>Aug 2026 — Oct 2026</span>
-        <ul class="timeline-text resume-details">
-          <li>Worked in a Scrum team, tracked tasks in Jira, and scaffolded Angular apps with JHipster.</li>
-          <li>Explored Kafka and RabbitMQ messaging, Redis caching, and local development with Docker.</li>
-        </ul>
-      </li>
-    </ol>
-  </section>
-
-  <section class="timeline">
-    <div class="title-wrapper">
-      <svg class="resume-section-icon" aria-hidden="true" focusable="false">
-        <use href="./assets/icons/resume.svg#projects"></use>
-      </svg>
-      <h3 class="h3">Projects</h3>
-    </div>
-
-    <ol class="timeline-list">
-      <li class="timeline-item">
-        <h4 class="h4 timeline-item-title">Ecommerce</h4>
-        <span>Jun 2026 — Jul 2026</span>
-        <p class="timeline-text">Spring Boot, MySQL, Redis</p>
-        <a class="resume-link" target="_blank" rel="noopener" href="https://github.com/vylote/ecommerce_project">Ecommerce source code</a>
-        <ul class="timeline-text resume-details">
-          <li>Used pessimistic locking to prevent duplicate notifications across <strong>90 simulated ZaloPay sandbox callbacks</strong>.</li>
-          <li>Prevented overselling with atomic MySQL updates in 5 local tests (<strong>400 requests</strong>, up to 100 buyers at once).</li>
-          <li>Loaded reviews and authors in 2 queries with a JPQL fetch join (<strong>33 ms p95</strong> over 50 local requests).</li>
-          <li>Checked session status in Redis to reject access tokens on the first request after session revocation.</li>
-        </ul>
-      </li>
-
-      <li class="timeline-item">
-        <h4 class="h4 timeline-item-title">Anhlingo</h4>
-        <span>Aug 2026 — Dec 2026</span>
-        <p class="timeline-text">Node.js, PostgreSQL, Kafka</p>
-        <a class="resume-link" target="_blank" rel="noopener" href="https://github.com/vylote/Multi-platform-English-learning-system">Anhlingo source code</a>
-        <ul class="timeline-text resume-details">
-          <li>Made Node.js lesson submissions idempotent with PostgreSQL row locks.</li>
-          <li>Used a transactional outbox and <strong>six Kafka consumers</strong> to process lesson events asynchronously.</li>
-          <li>Wrote a Redis Lua script to deduplicate events and update scores atomically.</li>
-          <li>Added a PostgreSQL GIN index for accent-insensitive dictionary searches.</li>
-        </ul>
-      </li>
-    </ol>
-  </section>
-
-  <section class="skill" aria-labelledby="resume-skills">
+  <section class="skill resume-skills" aria-labelledby="resume-skills">
     <div class="resume-section-heading">
       <svg class="resume-section-icon" aria-hidden="true" focusable="false">
         <use href="./assets/icons/resume.svg#skills"></use>
@@ -133,6 +35,8 @@
             <li>Spring Data JPA</li>
             <li>Hibernate</li>
             <li>Spring Security</li>
+            <li>JWT</li>
+            <li>OAuth2</li>
             <li>REST APIs</li>
           </ul>
         </dd>
@@ -156,31 +60,43 @@
           <ul class="skill-tags">
             <li>Kafka</li>
             <li>RabbitMQ</li>
-            <li>transactional outbox</li>
-            <li>event deduplication</li>
+            <li>Outbox pattern</li>
+            <li>Idempotent consumer</li>
+          </ul>
+        </dd>
+      </div>
+      <div class="skills-item" data-skill-group="core">
+        <dt class="h5">Core Concepts</dt>
+        <dd>
+          <ul class="skill-tags">
+            <li>OOP</li>
+            <li>DSA</li>
+            <li>SOLID</li>
+            <li>ACID</li>
           </ul>
         </dd>
       </div>
       <div class="skills-item" data-skill-group="testing">
-        <dt class="h5">Core &amp; Testing</dt>
+        <dt class="h5">Testing &amp; API</dt>
         <dd>
           <ul class="skill-tags">
-            <li>OOP</li>
-            <li>data structures and algorithms</li>
-            <li>SOLID</li>
             <li>JUnit</li>
+            <li>Mockito</li>
+            <li>Swagger / OpenAPI</li>
             <li>Postman</li>
             <li>Bruno</li>
           </ul>
         </dd>
       </div>
       <div class="skills-item" data-skill-group="tools">
-        <dt class="h5">Tools</dt>
+        <dt class="h5">Tools &amp; Workflow</dt>
         <dd>
           <ul class="skill-tags">
             <li>Git</li>
             <li>Maven</li>
-            <li>Docker</li>
+            <li>Jira</li>
+            <li>Scrum / Kanban</li>
+            <li>GitHub Actions</li>
           </ul>
         </dd>
       </div>
@@ -193,15 +109,148 @@
           </ul>
         </dd>
       </div>
+      <div class="skills-item" data-skill-group="deployment">
+        <dt class="h5">Deployment</dt>
+        <dd>
+          <ul class="skill-tags">
+            <li>Docker</li>
+            <li>Docker Compose</li>
+            <li>Linux</li>
+            <li>Vercel</li>
+          </ul>
+        </dd>
+      </div>
       <div class="skills-item" data-skill-group="english">
         <dt class="h5">English</dt>
-        <dd class="timeline-text">Technical reading proficiency, basic listening and speaking</dd>
+        <dd class="timeline-text">Reading technical docs; basic listening and speaking</dd>
       </div>
     </dl>
   </section>
 
+  <section class="timeline">
+    <div class="resume-section-heading">
+      <svg class="resume-section-icon" aria-hidden="true" focusable="false">
+        <use href="./assets/icons/resume.svg#experience"></use>
+      </svg>
+      <h3 class="h3">Experience</h3>
+    </div>
+
+    <ol class="timeline-list">
+      <li class="timeline-item is-current">
+        <h4 class="h4 timeline-item-title">Backend Developer (Collaborator)</h4>
+        <span class="resume-date"><time datetime="2026-11">Nov 2026</time> — Present</span>
+        <p class="resume-employer">Softdreams Technology Investment and Trading Joint Stock Company · Hanoi, Vietnam</p>
+        <h5 class="h5 resume-project-title">DVA — Data Validation Authority</h5>
+        <ul class="skill-tags resume-stack">
+          <li>Java</li>
+          <li>Spring Boot</li>
+          <li>MariaDB</li>
+          <li>MongoDB</li>
+          <li>RabbitMQ</li>
+          <li>Angular</li>
+        </ul>
+        <ul class="timeline-text resume-details">
+          <li>Implemented evidence record renewal for RFC 4998 and RFC 6283, including SHA-512 hash tree upgrades.</li>
+          <li>Built the RetrieveTrace API for document audit trails.</li>
+          <li>Implemented four-corner document delivery from VNeID sender verification to recipient download.</li>
+          <li>Built the Angular service plan assignment screen and updated the Spring Boot API.</li>
+          <li>Fixed a race condition that left refunded credits on inactive plans after failed submissions.</li>
+        </ul>
+        <details class="resume-group">
+          <summary>More DVA contributions</summary>
+          <h6 class="resume-detail-heading">Evidence and Timestamping</h6>
+          <ul class="timeline-text resume-details">
+            <li>Added JUnit tests for XML evidence record renewal.</li>
+            <li>Updated the submission evidence API to expose separate download metadata for signed XML and P7S files.</li>
+          </ul>
+          <h6 class="resume-detail-heading">Document Delivery</h6>
+          <ul class="timeline-text resume-details">
+            <li>Built partner-specific document email templates.</li>
+          </ul>
+          <h6 class="resume-detail-heading">Customer and Plans</h6>
+          <ul class="timeline-text resume-details">
+            <li>Updated customer creation and listing APIs with partner-scoped search and national ID (CCCD) validation.</li>
+            <li>Fixed expiry calculations to include bonus days at activation and keep renewal history in sync.</li>
+            <li>Used quota logs and row locks to retry failed plan activation on the next request after a successful submission.</li>
+          </ul>
+          <h6 class="resume-detail-heading">Testing and Debugging</h6>
+          <ul class="timeline-text resume-details">
+            <li>Used Mockito to simulate database failures and rejected async tasks, exposing a gap in quota recovery.</li>
+            <li>Correlated RabbitMQ deliveries with MongoDB logs and MariaDB records to isolate a template mismatch.</li>
+          </ul>
+        </details>
+        <h5 class="h5 resume-project-title">EasyTSA — Timestamp Issuance, Verification and Renewal</h5>
+        <ul class="skill-tags resume-stack">
+          <li>Java</li>
+          <li>Spring Boot</li>
+          <li>Bouncy Castle</li>
+        </ul>
+        <ul class="timeline-text resume-details">
+          <li>Checked signing certificates and hash algorithms against RFC 3161 service policies using Bouncy Castle.</li>
+        </ul>
+      </li>
+
+      <li class="timeline-item">
+        <h4 class="h4 timeline-item-title">Backend Java Intern</h4>
+        <span class="resume-date"><time datetime="2026-08">Aug 2026</time> — <time datetime="2026-10">Oct 2026</time></span>
+        <p class="resume-employer">Softdreams Technology Investment and Trading Joint Stock Company · Hanoi, Vietnam</p>
+        <ul class="timeline-text resume-details">
+          <li>Worked in a Scrum team, tracked tasks in Jira, and scaffolded Angular apps with JHipster.</li>
+          <li>Explored Kafka and RabbitMQ messaging, Redis caching, and local development with Docker.</li>
+        </ul>
+      </li>
+    </ol>
+  </section>
+
+  <section class="timeline">
+    <div class="resume-section-heading">
+      <svg class="resume-section-icon" aria-hidden="true" focusable="false">
+        <use href="./assets/icons/resume.svg#projects"></use>
+      </svg>
+      <h3 class="h3">Projects</h3>
+    </div>
+
+    <ol class="timeline-list">
+      <li class="timeline-item">
+        <h4 class="h4 timeline-item-title">Ecommerce</h4>
+        <span class="resume-date"><time datetime="2026-06">Jun 2026</time> — <time datetime="2026-07">Jul 2026</time></span>
+        <ul class="skill-tags resume-stack">
+          <li>Spring Boot</li>
+          <li>MySQL</li>
+          <li>Redis</li>
+        </ul>
+        <a class="resume-link" target="_blank" rel="noopener" href="https://github.com/vylote/ecommerce_project"><span>Ecommerce source code</span><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons/resume.svg#external"></use></svg></a>
+        <ul class="timeline-text resume-details">
+          <li>Used pessimistic locking to prevent duplicate notifications across <strong>90 simulated ZaloPay sandbox callbacks</strong>.</li>
+          <li>Prevented overselling with atomic MySQL updates in 5 local tests (<strong>400 requests</strong>, up to 100 buyers at once).</li>
+          <li>Loaded reviews and authors in 2 queries with a JPQL fetch join (<strong>33 ms p95</strong> over 50 local requests).</li>
+          <li>Checked session status in Redis to reject access tokens on the first request after session revocation.</li>
+        </ul>
+      </li>
+
+      <li class="timeline-item">
+        <h4 class="h4 timeline-item-title">Anhlingo</h4>
+        <span class="resume-date"><time datetime="2026-08">Aug 2026</time> — <time datetime="2026-12">Dec 2026</time></span>
+        <ul class="skill-tags resume-stack">
+          <li>Node.js</li>
+          <li>PostgreSQL</li>
+          <li>Kafka</li>
+        </ul>
+        <a class="resume-link" target="_blank" rel="noopener" href="https://github.com/vylote/Multi-platform-English-learning-system"><span>Anhlingo source code</span><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons/resume.svg#external"></use></svg></a>
+        <ul class="timeline-text resume-details">
+          <li>Made Node.js lesson submissions idempotent with PostgreSQL row locks.</li>
+          <li>Used a transactional outbox and <strong>six Kafka consumers</strong> to process lesson events asynchronously.</li>
+          <li>Wrote a Redis Lua script to deduplicate events and update scores atomically.</li>
+          <li>Added a PostgreSQL GIN index for accent-insensitive dictionary searches.</li>
+        </ul>
+      </li>
+    </ol>
+  </section>
+
+
+
   <section class="timeline resume-education">
-    <div class="title-wrapper">
+    <div class="resume-section-heading">
       <svg class="resume-section-icon" aria-hidden="true" focusable="false">
         <use href="./assets/icons/resume.svg#education"></use>
       </svg>
@@ -211,7 +260,7 @@
     <ol class="timeline-list">
       <li class="timeline-item">
         <h4 class="h4 timeline-item-title">University of Transport and Communications</h4>
-        <span>Sep 2023 — Expected Jun 2027</span>
+        <span class="resume-date"><time datetime="2023-09">Sep 2023</time> — Expected <time datetime="2027-06">Jun 2027</time></span>
         <p class="timeline-text">B.S. Information Technology · GPA: 3.2/4.0 · Hanoi, Vietnam</p>
         <ul class="timeline-text resume-details">
           <li>Selected for AI Thuc Chien Cohort IV, a 12-week full-time applied AI program by Vingroup and VinUni (Sep — Dec 2026).</li>
@@ -221,7 +270,7 @@
   </section>
 
   <section class="timeline resume-certifications">
-    <div class="title-wrapper">
+    <div class="resume-section-heading">
       <svg class="resume-section-icon" aria-hidden="true" focusable="false">
         <use href="./assets/icons/resume.svg#certifications"></use>
       </svg>
@@ -231,8 +280,8 @@
     <ol class="timeline-list">
       <li class="timeline-item">
         <h4 class="h4 timeline-item-title">Google Network Security Specialization (Coursera)</h4>
-        <span>Nov 2026</span>
-        <a class="resume-link" target="_blank" rel="noopener" href="https://www.coursera.org/account/accomplishments/specialization/SWD1BAYOHDSA">Verify certificate</a>
+        <time class="resume-date" datetime="2026-11">Nov 2026</time>
+        <a class="resume-link" target="_blank" rel="noopener" href="https://www.coursera.org/account/accomplishments/specialization/SWD1BAYOHDSA"><span>Verify certificate</span><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons/resume.svg#external"></use></svg></a>
       </li>
     </ol>
   </section>

@@ -1,0 +1,93 @@
+.horizontal-pass {
+  position: fixed;
+  left: 100%;
+  bottom: max(32px, env(safe-area-inset-bottom));
+  z-index: 10;
+  width: clamp(200px, 24vw, 370px);
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 3px 6px rgb(0 0 0 / 32%));
+}
+
+@media (max-width: 767px) {
+  .horizontal-pass { bottom: calc(80px + env(safe-area-inset-bottom)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .horizontal-pass { display: none; }
+}
+
+.falling-particles {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 8;
+}
+
+.falling-particle {
+  position: absolute;
+  top: 0;
+  left: var(--particle-left);
+  opacity: var(--particle-opacity);
+  animation: particle-fall var(--particle-duration) cubic-bezier(.45, .08, .62, .78)
+    var(--particle-delay) infinite backwards;
+}
+
+.falling-glyph {
+  color: #fff;
+  font: var(--particle-size)/1 system-ui, sans-serif;
+  text-shadow: 0 0 2px #536779;
+}
+
+.falling-image { width: var(--particle-size); height: auto; }
+
+.falling-dot {
+  width: var(--particle-size);
+  height: var(--particle-size);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 2px #536779;
+}
+
+@keyframes particle-fall {
+  from { transform: translateY(-100%); }
+  to { transform: translate(var(--particle-drift), 100dvh); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .falling-particles { display: none; }
+}
+
+body:has(> .seasonal-background) { isolation: isolate; }
+
+.seasonal-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--seasonal-sky-light);
+}
+
+[data-theme="dark"] .seasonal-background {
+  background: var(--seasonal-sky-dark);
+}
+
+.seasonal-background-ground {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: clamp(135px, 27dvh, 285px);
+}
+
+.seasonal-background-ornament {
+  position: absolute;
+  width: clamp(82px, calc((100vw - 1240px) / 4), 156px);
+  right: max(12px, calc((100vw - 1240px) / 5));
+  bottom: clamp(35px, 7dvh, 75px);
+}
+
+@media (width < 768px) {
+  .seasonal-background-ornament { bottom: 65px; }
+}

@@ -31,7 +31,7 @@ Each project opens a detail panel showing its features, technologies, screenshot
 - [partials/blog.html](partials/blog.html) — Add a `<template data-blog-article>`
   after a blog card button, inside the same list item, to provide its full article.
 - [assets/i18n/vi.js](assets/i18n/vi.js) — Vietnamese translations keyed by their English source text. Update both when changing copy.
-- [assets/css/style.css](assets/css/style.css) — Layout and responsive styles.
+- [assets/css/](assets/css/) — Base styles in `base.css`, styles for each section in its own file, shared page layout in `layout.css`, and separate styles for dialogs, the record player, and seasonal effects. Component-specific breakpoints live next to their component.
 - [assets/js/main.js](assets/js/main.js) — Loads page fragments and initializes the feature modules.
 
 The language and light/dark switches remember the visitor's preferences.
@@ -48,3 +48,5 @@ Set `seasonal.activePreset` in `portfolio.config.js` to `'christmas'`, `'tet'` o
 
 - `falling` controls the groups of falling particles. Set `glyph` for a character or emoji, `image` for a local asset, or omit both for a dot. Set each group's count, size, opacity range, drift range and crossing time.
 - `horizontal` specifies the SVG, PNG, WebP or GIF that crosses the screen. Its settings control the first delay, crossing time and pause between crossings.
+
+Technology icons in `assets/icons/tech/` come from [Devicon](https://github.com/devicons/devicon/tree/v2.16.0). See the bundled [license](assets/icons/tech/LICENSE).

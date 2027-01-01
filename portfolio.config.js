@@ -67,8 +67,8 @@ export const portfolioConfig = {
   profile: {
     name: { en: 'Le Thanh Vy', vi: 'Lê Thanh Vy' },
     slogan: {
-      en: 'Dream in your sleep, live the dream awake',
-      vi: 'Hãy mơ về những giấc mơ khi bạn đang ngủ, nhưng phải sống trong giấc mơ khi bạn đã thức dậy',
+      en: 'Dream in your sleep,\nlive the dream awake',
+      vi: 'Hãy mơ về những giấc mơ khi bạn ngủ, nhưng phải sống trong giấc mơ khi bạn thức dậy',
     },
     role: 'Java Backend Developer',
     avatar: './assets/images/profile/jack.webp',
@@ -105,49 +105,54 @@ export const portfolioConfig = {
     // Set googleFont to '' when using a system font.
     fontFamily: "'JetBrains Mono', ui-monospace, Consolas, monospace",
     googleFont: 'JetBrains Mono:wght@400;500;600;700',
-    // Any custom property from assets/css/style.css can be overridden here.
+    // Any custom property from the stylesheets in assets/css/ can be overridden here.
     cssVariables: {
-      '--smoky-black': '#deddda', // Page background
-      '--eerie-black-2': '#ffffff', // Main panels
-      '--eerie-black-1': '#f3f2ef', // Recessed surfaces
-      '--jet': '#d6d4cf', // Borders
-      '--onyx': '#e9e7e2', // Secondary surfaces
-      '--white-1': '#242424',
-      '--white-2': '#171714', // Headings
-      '--light-gray': '#252521', // Body text
-      '--light-gray-70': '#4b4941', // Secondary text
-      '--orange-yellow-crayola': '#4d5900', // Accent text on white
-      '--vegas-gold': '#364000', // Resume links and dates
-      '--lime-highlight': '#c4d322', // Decorative accent
-      '--skill-java-border': '#9cae19',
+      '--smoky-black': '#e3edf5', // Page background
+      '--eerie-black-2': '#f8fbff', // Main panels
+      '--eerie-black-1': '#edf5fb', // Recessed surfaces
+      '--jet': '#b8cddd', // Borders
+      '--onyx': '#e1edf6', // Secondary surfaces
+      '--white-1': '#142f45',
+      '--white-2': '#142f45', // Headings
+      '--light-gray': '#223d54', // Body text
+      '--light-gray-70': '#405e72', // Secondary text
+      '--orange-yellow-crayola': '#275b86', // Accent text on white
+      '--vegas-gold': '#1f537c', // Resume links and dates
+      '--resume-timeline-dot': '#1a4d78',
+      '--resume-timeline-ring': '#a5c8e2',
+      '--lime-highlight': '#8bbde4', // Decorative accent
+      '--skill-java-border': '#608fb9',
       '--skill-databases-border': '#5281a5',
       '--skill-messaging-border': '#bc703f',
+      '--skill-core-border': '#a66c85',
       '--skill-testing-border': '#9168a5',
       '--skill-tools-border': '#687983',
       '--skill-frontend-border': '#b65f72',
+      '--skill-deployment-border': '#397e92',
       '--skill-english-border': '#528571',
-      '--bg-gradient-onyx': '#e9e7e2',
-      '--bg-gradient-jet': '#f6f5f2',
+      '--bg-gradient-onyx': '#e1edf6',
+      '--bg-gradient-jet': '#edf5fb',
       '--bg-gradient-yellow-1': 'var(--lime-highlight)',
-      '--bg-gradient-yellow-2': '#f3f6d6',
-      '--border-gradient-onyx': '#d6d4cf',
+      '--bg-gradient-yellow-2': '#dcecf8',
+      '--border-gradient-onyx': '#b8cddd',
       '--text-gradient-yellow': 'var(--lime-highlight)',
-      '--navbar-background': '#f7f6f3',
-      '--sidebar-background': '#303030',
-      '--sidebar-surface': '#3c3b39',
-      '--sidebar-border': '#595752',
-      '--sidebar-text': '#faf8f4',
-      '--sidebar-muted': '#e6e1d8',
+      '--navbar-background': '#eaf3fa',
+      '--sidebar-background': '#193650',
+      '--sidebar-surface': '#294a68',
+      '--sidebar-border': '#4a6a85',
+      '--sidebar-text': '#f4f9ff',
+      '--sidebar-muted': '#c7dbed',
       '--sidebar-accent': 'var(--lime-highlight)',
-      '--profile-panel-background': 'var(--lime-highlight)',
-      '--profile-panel-surface': '#b7c51f',
-      '--profile-panel-border': '#84900e',
-      '--profile-panel-text': '#242711',
-      '--profile-panel-divider': '#555c19',
-      '--profile-panel-accent': '#392654',
-      '--profile-panel-accent-hover': '#27143e',
-      '--profile-panel-muted': '#383d16',
-      '--sidebar-avatar-background': 'var(--lime-highlight)',
+      '--profile-panel-background': '#d6eaf4',
+      '--profile-panel-surface': '#c7e0ee',
+      '--profile-panel-border': '#8eafc2',
+      '--profile-panel-text': '#142f45',
+      '--profile-panel-divider': '#8aa9bd',
+      '--profile-panel-slogan': '#263e75',
+      '--profile-panel-accent': '#31568a',
+      '--profile-panel-accent-hover': '#19365d',
+      '--profile-panel-muted': '#405e72',
+      '--sidebar-avatar-background': 'var(--profile-panel-surface)',
       '--avatar-radius': '50%',
       '--panel-radius': '4px',
       '--shadow-1': 'none',
@@ -157,27 +162,35 @@ export const portfolioConfig = {
       '--shadow-5': '0 8px 24px rgb(0 0 0 / 12%)',
     },
     darkOverrides: {
-      '--smoky-black': '#181919',
-      '--eerie-black-2': '#222423',
-      '--eerie-black-1': '#2b2e2b',
-      '--jet': '#494d46',
-      '--onyx': '#343832',
-      '--white-2': '#f5f5ef',
-      '--light-gray': '#e0e2d9',
-      '--light-gray-70': '#bfc4b8',
-      '--orange-yellow-crayola': '#d4df62',
-      '--vegas-gold': '#d4df62',
-      '--bg-gradient-onyx': '#343832',
-      '--bg-gradient-jet': '#292c28',
-      '--bg-gradient-yellow-2': '#353c22',
-      '--border-gradient-onyx': '#494d46',
-      '--navbar-background': '#282b27',
-      '--sidebar-background': '#212321',
-      '--sidebar-surface': '#30342e',
-      '--sidebar-border': '#494d46',
-      '--profile-panel-background': '#a4b02f',
-      '--profile-panel-surface': '#959f29',
-      '--profile-panel-border': '#747d21',
+      '--smoky-black': '#101d2e',
+      '--eerie-black-2': '#17283e',
+      '--eerie-black-1': '#203752',
+      '--jet': '#395773',
+      '--onyx': '#2a4561',
+      '--white-2': '#edf6ff',
+      '--light-gray': '#d9e8f7',
+      '--light-gray-70': '#b6cde2',
+      '--orange-yellow-crayola': '#a9d1ff',
+      '--vegas-gold': '#acd4ff',
+      '--resume-timeline-ring': '#94caff',
+      '--lime-highlight': '#94caff',
+      '--bg-gradient-onyx': '#294461',
+      '--bg-gradient-jet': '#1d344e',
+      '--bg-gradient-yellow-2': '#253f61',
+      '--border-gradient-onyx': '#395773',
+      '--navbar-background': '#1c324c',
+      '--sidebar-background': '#13263e',
+      '--sidebar-surface': '#24405f',
+      '--sidebar-border': '#395773',
+      '--profile-panel-background': '#172c48',
+      '--profile-panel-surface': '#213958',
+      '--profile-panel-border': '#3d5874',
+      '--profile-panel-text': '#edf6ff',
+      '--profile-panel-divider': '#56718d',
+      '--profile-panel-slogan': '#d1e2ff',
+      '--profile-panel-accent': '#a9cbff',
+      '--profile-panel-accent-hover': '#f2f7ff',
+      '--profile-panel-muted': '#b3c9df',
       '--shadow-5': '0 8px 24px rgb(0 0 0 / 30%)',
     },
   },
