@@ -44,8 +44,9 @@ Based on the MIT-licensed [vCard template by codewithsadee](https://github.com/c
 
 ### Seasonal effects
 
-Set `seasonal.activePreset` in `portfolio.config.js` to `'christmas'`, `'tet'` or `null` to disable both effects. Add another entry under `seasonal.presets` to define a new occasion. Each preset can include either or both effects:
+Set `seasonal.activePreset` in `portfolio.config.js` to `'christmas'`, `'tet'` or `null` to disable seasonal visuals. Add another entry under `seasonal.presets` to define a new occasion. Each preset can include any of these components:
 
+- `background` sets the sky colors, optional light/dark sky decorations, ground and ornament. Keep reusable artwork in `assets/images/seasonal/<preset>/`. Select `christmas` again to restore the aurora, sun, snow and Santa.
 - `falling` controls the groups of falling particles. Set `glyph` for a character or emoji, `image` for a local asset, or omit both for a dot. Set each group's count, size, opacity range, drift range and crossing time.
 - `horizontal` specifies the SVG, PNG, WebP or GIF that crosses the screen. Its settings control the first delay, crossing time and pause between crossings.
 

@@ -6,7 +6,7 @@
 
   <section class="about-text">
     <p>
-      I'm a Java backend developer at Softdreams. Security and algorithms are my main interests, especially
+      I'm a Java backend developer at <a class="about-company-link" href="https://softdreams.vn/" target="_blank" rel="noopener">Softdreams</a>. Security and algorithms are my main interests, especially
       how to apply them to protect systems in personal projects, at my company, and in enterprise
       environments. I pick up new technologies quickly and in depth, and I love tracking down the root cause
       of problems I've never seen before.
@@ -154,33 +154,66 @@
   </section>
 
   <section class="about-tech" aria-labelledby="about-tech-title">
-    <h3 class="h3" id="about-tech-title">Tech I Work With</h3>
-    <ul class="about-tech-list">
-      <li>
-        <span class="about-tech-icon"><img src="./assets/icons/tech/java.svg" alt="" width="24" height="24" loading="lazy"></span>
-        <span>Java</span>
-      </li>
-      <li>
-        <span class="about-tech-icon"><img src="./assets/icons/tech/spring.svg" alt="" width="24" height="24" loading="lazy"></span>
-        <span>Spring Boot</span>
-      </li>
-      <li>
-        <span class="about-tech-icon"><img src="./assets/icons/tech/postgresql.svg" alt="" width="24" height="24" loading="lazy"></span>
-        <span>PostgreSQL</span>
-      </li>
-      <li>
-        <span class="about-tech-icon"><img src="./assets/icons/tech/redis.svg" alt="" width="24" height="24" loading="lazy"></span>
-        <span>Redis</span>
-      </li>
-      <li>
-        <span class="about-tech-icon"><img src="./assets/icons/tech/apachekafka.svg" alt="" width="24" height="24" loading="lazy"></span>
-        <span>Kafka</span>
-      </li>
-      <li>
-        <span class="about-tech-icon"><img src="./assets/icons/tech/docker.svg" alt="" width="24" height="24" loading="lazy"></span>
-        <span>Docker</span>
-      </li>
-    </ul>
+    <h3 class="h3" id="about-tech-title">Tech Stack</h3>
+    <div class="about-tech-group about-tech-group-core">
+      <h4>Core</h4>
+      <ul class="about-tech-list">
+        <li title="Java backend development at Softdreams.">
+          <span class="about-tech-icon"><img src="./assets/icons/tech/java.svg" alt="" width="24" height="24" loading="lazy"></span>
+          <span>Java</span>
+        </li>
+        <li title="REST APIs for DVA and Ecommerce.">
+          <span class="about-tech-icon"><img src="./assets/icons/tech/spring.svg" alt="" width="24" height="24" loading="lazy"></span>
+          <span>Spring Boot</span>
+        </li>
+        <li title="Row locks for lesson submissions in Anhlingo.">
+          <span class="about-tech-icon"><img src="./assets/icons/tech/postgresql.svg" alt="" width="24" height="24" loading="lazy"></span>
+          <span>PostgreSQL</span>
+        </li>
+        <li title="Session revocation in Ecommerce and event deduplication in Anhlingo.">
+          <span class="about-tech-icon"><img src="./assets/icons/tech/redis.svg" alt="" width="24" height="24" loading="lazy"></span>
+          <span>Redis</span>
+        </li>
+        <li title="Atomic inventory updates in Ecommerce.">
+          <span class="about-tech-icon"><img src="./assets/icons/tech/mysql.svg" alt="" width="24" height="24" loading="lazy"></span>
+          <span>MySQL</span>
+        </li>
+        <li title="Built a service plan assignment screen for DVA.">
+          <span class="about-tech-icon"><img src="./assets/icons/tech/angular.svg" alt="" width="24" height="24" loading="lazy"></span>
+          <span>Angular</span>
+        </li>
+      </ul>
+    </div>
+    <div class="about-tech-group">
+      <h4>Familiar</h4>
+      <ul class="about-tech-list">
+        <li title="Asynchronous lesson events in Anhlingo.">
+          <span class="about-tech-icon"><img src="./assets/icons/tech/apachekafka.svg" alt="" width="24" height="24" loading="lazy"></span>
+          <span>Kafka</span>
+        </li>
+        <li title="Traced messages while debugging DVA.">
+          <span class="about-tech-icon"><img src="./assets/icons/tech/rabbitmq.svg" alt="" width="24" height="24" loading="lazy"></span>
+          <span>RabbitMQ</span>
+        </li>
+        <li title="Local development environments.">
+          <span class="about-tech-icon"><img src="./assets/icons/tech/docker.svg" alt="" width="24" height="24" loading="lazy"></span>
+          <span>Docker</span>
+        </li>
+      </ul>
+    </div>
+    <div class="about-tech-group">
+      <h4>Learning</h4>
+      <ul class="about-tech-list">
+        <li title="AWS certification planned after TOEIC preparation.">
+          <span class="about-tech-icon"><img src="./assets/icons/tech/aws.svg" alt="" width="24" height="24" loading="lazy"></span>
+          <span>AWS</span>
+        </li>
+        <li title="Exploring Python for data processing and AI.">
+          <span class="about-tech-icon"><img src="./assets/icons/tech/python.svg" alt="" width="24" height="24" loading="lazy"></span>
+          <span>Python (data & AI)</span>
+        </li>
+      </ul>
+    </div>
   </section>
 
   <section class="about-featured" aria-labelledby="about-featured-title">
@@ -192,8 +225,7 @@
   </section>
 
   <div class="about-actions">
-    <a class="about-action about-action-primary" data-profile="resume" download>Download CV (PDF)</a>
-    <button class="about-action" type="button" data-contact-open aria-haspopup="dialog">Contact me</button>
+    <button class="about-action about-action-primary" type="button" data-contact-open aria-haspopup="dialog">Contact me</button>
   </div>
 
   <dialog class="contact-dialog" aria-labelledby="contact-dialog-title" data-contact-dialog>

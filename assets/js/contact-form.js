@@ -1,7 +1,7 @@
 import { translate } from './i18n.js';
 
 export function setupContactForm({ endpoint }) {
-  const trigger = document.querySelector('[data-contact-open]');
+  const triggers = document.querySelectorAll('[data-contact-open]');
   const dialog = document.querySelector('[data-contact-dialog]');
   const successDialog = document.querySelector('[data-contact-success]');
   const form = dialog.querySelector('[data-contact-form]');
@@ -55,7 +55,11 @@ export function setupContactForm({ endpoint }) {
   if (endpoint) form.action = endpoint;
   else setStatus('Message delivery is not configured yet.');
 
-  trigger.addEventListener('click', () => dialog.showModal());
+  document.body.append(dialog, successDialog);
+  for (const trigger of triggers) {
+    trigger.hidden = false;
+    trigger.addEventListener('click', () => dialog.showModal());
+  }
   dialog.querySelector('[data-contact-close]').addEventListener('click', () => dialog.close());
   document.addEventListener('portfolio-language-change', () => {
     renderStatus();

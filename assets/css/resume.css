@@ -312,3 +312,9 @@
 @media (min-width: 1250px) {
   .timeline-text { max-width: 700px; }
 }
+
+.resume-cv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

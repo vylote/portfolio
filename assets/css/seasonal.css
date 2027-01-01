@@ -59,6 +59,7 @@
   .falling-particles { display: none; }
 }
 
+
 body:has(> .seasonal-background) { isolation: isolate; }
 
 .seasonal-background {
@@ -90,4 +91,21 @@ body:has(> .seasonal-background) { isolation: isolate; }
 
 @media (width < 768px) {
   .seasonal-background-ornament { bottom: 65px; }
+}
+
+.seasonal-background::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(440px, 58vh);
+  background: var(--seasonal-decoration-light, none);
+}
+
+[data-theme="dark"] .seasonal-background::before {
+  background: var(--seasonal-decoration-dark, none);
+  mask-image: linear-gradient(#000 68%, transparent);
+}
+
+@media (width < 768px) {
+  .seasonal-background::before { height: 260px; }
 }

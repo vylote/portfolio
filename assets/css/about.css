@@ -490,3 +490,31 @@
 @media (min-width: 1250px) {
   article.about { min-height: 0; }
 }
+
+.about-text .about-company-link {
+  display: inline;
+  color: var(--vegas-gold);
+  font-weight: var(--fw-600);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.about-company-link:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
+
+.about-tech-group {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--jet);
+  border-radius: var(--panel-radius);
+}
+
+.about-tech-group + .about-tech-group { margin-top: 8px; }
+.about-tech-group-core { border-color: var(--vegas-gold); }
+
+.about-tech-group h4 {
+  color: var(--white-2);
+  font-size: var(--fs-7);
+}
+
+.about-tech-group-core h4 { color: var(--vegas-gold); }

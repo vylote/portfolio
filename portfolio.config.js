@@ -25,8 +25,19 @@ export const portfolioConfig = {
             light: 'linear-gradient(165deg, #bed5e6, #e5edf3 72%)',
             dark: 'linear-gradient(165deg, #111c2c, #243b52 77%)',
           },
-          ground: './assets/images/seasonal/snowdrifts.svg',
-          ornament: './assets/images/seasonal/snowman.svg',
+          skyDecoration: {
+            light: `
+    radial-gradient(circle at 86% 24%, #fffdf0 0 34px, #ffe49b 36px 43px, transparent 45px),
+    radial-gradient(circle at 86% 24%, #ffd67680, transparent clamp(128px, 18vw, 275px))
+            `,
+            dark: `
+    radial-gradient(ellipse 68% 40% at 22% -1%, transparent 43%, #62ffb474 54%, #64eec342 63%, transparent 81%),
+    radial-gradient(ellipse 66% 50% at 66% -5%, transparent 45%, #6acffc60 57%, #a187ff40 67%, transparent 85%),
+    radial-gradient(ellipse 42% 52% at 94% -7%, transparent 45%, #9975fc6b 60%, transparent 85%)
+            `,
+          },
+          ground: './assets/images/seasonal/christmas/snowdrifts.svg',
+          ornament: './assets/images/seasonal/christmas/snowman.svg',
         },
         falling: {
           enabled: true,
@@ -44,7 +55,7 @@ export const portfolioConfig = {
 
         horizontal: {
           enabled: true,
-          image: './assets/images/seasonal/santa-flight.svg',
+          image: './assets/images/seasonal/christmas/santa-flight.svg',
           initialDelayMs: 0, // After the site is ready
           pauseMs: 20000, // Between crossings
           durationMs: 20000, // One crossing
@@ -60,7 +71,7 @@ export const portfolioConfig = {
         },
         horizontal: {
           enabled: true,
-          image: './assets/images/seasonal/tet-lanterns.svg',
+          image: './assets/images/seasonal/tet/tet-lanterns.svg',
           initialDelayMs: 0,
           pauseMs: 20000,
           durationMs: 20000,

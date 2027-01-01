@@ -1,0 +1,11 @@
+select.dropdown {
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--jet);
+  border-radius: 4px;
+  background: var(--eerie-black-1);
+  color: var(--white-2);
+  font: inherit;
+}
+
+select.dropdown:focus-visible { outline: 2px solid var(--vegas-gold); outline-offset: 2px; }

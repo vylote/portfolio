@@ -180,7 +180,7 @@ dialog.blog-reader[open] {
   color: var(--light-gray);
 }
 
-.blog-filters :is(input, select) {
+.blog-filters input {
   min-width: 0;
   padding: 8px;
   border: 1px solid var(--jet);
