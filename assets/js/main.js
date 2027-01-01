@@ -1,3 +1,4 @@
+import { sanitizePartial } from './partial-sanitizer.js';
 import { setupContactForm } from './contact-form.js';
 import { setupSeasonalBackground } from './seasonal-background.js';
 import { setupFallingParticles } from './falling-particles.js';
@@ -14,12 +15,11 @@ import { setupLanguage, translate } from './i18n.js';
 
 async function loadPartial(name) {
   const url = new URL(`../../partials/${name}.html`, import.meta.url);
-  const response = await fetch(url);
+  const response = await fetch(url, { mode: 'same-origin', redirect: 'error' });
   if (!response.ok) throw new Error(`Failed to load ${name} (HTTP ${response.status})`);
 
-  const template = document.createElement('template');
-  template.innerHTML = await response.text();
-  const fragment = template.content.firstElementChild;
+  const sanitized = sanitizePartial(await response.text());
+  const fragment = sanitized.firstElementChild;
   if (!fragment || fragment.nextElementSibling) {
     throw new Error(`Expected a single root element in ${name}`);
   }

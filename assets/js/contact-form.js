@@ -7,10 +7,11 @@ export function setupContactForm({ endpoint }) {
   const form = dialog.querySelector('[data-contact-form]');
   const status = dialog.querySelector('[data-contact-status]');
   const send = form.querySelector('[type="submit"]');
+  const senderName = form.elements.senderName;
   const email = form.elements.email;
   const fields = [...form.querySelectorAll('[required]')];
   const requiredMessages = {
-    name: 'Enter your name.',
+    senderName: 'Enter your name.',
     email: 'Enter your email address.',
     message: 'Enter a message.',
   };
@@ -58,7 +59,10 @@ export function setupContactForm({ endpoint }) {
   document.body.append(dialog, successDialog);
   for (const trigger of triggers) {
     trigger.hidden = false;
-    trigger.addEventListener('click', () => dialog.showModal());
+    trigger.addEventListener('click', () => {
+      dialog.showModal();
+      senderName.focus();
+    });
   }
   dialog.querySelector('[data-contact-close]').addEventListener('click', () => dialog.close());
   document.addEventListener('portfolio-language-change', () => {
@@ -83,6 +87,8 @@ export function setupContactForm({ endpoint }) {
 
     try {
       const body = new FormData(form);
+      body.delete('senderName');
+      body.set('name', senderName.value);
       body.set('email', email.value.trim().toLowerCase());
       const response = await fetch(endpoint, {
         method: 'POST',

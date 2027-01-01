@@ -42,6 +42,8 @@ Site images are grouped under `assets/images/` by feature, and the CV and roadma
 
 Based on the MIT-licensed [vCard template by codewithsadee](https://github.com/codewithsadee/vcard-personal-portfolio). See [LICENSE](LICENSE) for the template license and [Lucide license](assets/icons/lucide-LICENSE.txt) for Lucide icons.
 
+HTML partials are sanitized before mounting with DOMPurify 3.5.3, vendored under `assets/vendor/dompurify/`.
+
 ### Seasonal effects
 
 Set `seasonal.activePreset` in `portfolio.config.js` to `'christmas'`, `'tet'` or `null` to disable seasonal visuals. Add another entry under `seasonal.presets` to define a new occasion. Each preset can include any of these components:
